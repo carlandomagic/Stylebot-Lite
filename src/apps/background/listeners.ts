@@ -88,7 +88,7 @@ export const initListeners = (): void => {
   chrome.runtime.onStartup.addListener(async () => {
     // The browser can load its first tabs before it runs content scripts in
     // them. No editors are open at startup.
-    restoreOpenTabs({});
+    restoreOpenTabs();
   });
 
   // When an existing tab is updated, refresh the context-menu.
