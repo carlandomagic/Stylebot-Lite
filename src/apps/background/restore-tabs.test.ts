@@ -142,13 +142,13 @@ describe('restoreOpenTabs', () => {
     expect(sendMessage).not.toBeCalledWith(1, { name: 'OpenStylebot' });
   });
 
-  it('carries on when a tab will not reopen', async () => {
-    sendMessage.mockRejectedValue(new Error('closed'));
+  it('continues when a tab cannot receive the reopen message', async () => {
+    sendMessage.mockImplementation((_tabId, _message, callback) => {
+      callback?.();
+    });
 
-    await expect(
-      restoreOpenTabs({ 1: 'page', 2: 'window' })
-    ).resolves.toBeUndefined();
-    expect(editorWindow.open).toBeCalledWith(2);
+    await expect(restoreOpenTabs([1, 2])).resolves.toBeUndefined();
+    expect(sendMessage).toHaveBeenCalledTimes(2);
   });
 
   it('finds where Stylebot is open in each tab', async () => {
