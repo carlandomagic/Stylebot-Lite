@@ -149,7 +149,10 @@ export default Vue.extend({
       return {
         ...fitted,
         width: this.maxWidth,
-        left: Math.min(fitted.left, this.viewport.width - this.maxWidth - MARGIN),
+        left: Math.min(
+          fitted.left,
+          this.viewport.width - this.maxWidth - MARGIN
+        ),
       };
     },
 
