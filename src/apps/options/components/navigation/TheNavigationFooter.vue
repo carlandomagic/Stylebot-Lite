@@ -1,10 +1,7 @@
 <template>
   <div class="footer">
     <div class="links">
-      <a
-        target="_blank"
-        href="https://github.com/carlandomagic/Stylebot-Lite"
-      >
+      <a target="_blank" href="https://github.com/carlandomagic/Stylebot-Lite">
         {{ t('github') }}
       </a>
       <a
