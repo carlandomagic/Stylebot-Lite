@@ -21,6 +21,8 @@ describe('stylebot skill', () => {
 
 describe('stylebot plugin manifests', () => {
   it('tools/agent-plugin/.claude-plugin/plugin.json parses as JSON', () => {
-    expect(() => JSON.parse(read('tools/agent-plugin/.claude-plugin/plugin.json'))).not.toThrow();
+    expect(() =>
+      JSON.parse(read('tools/agent-plugin/.claude-plugin/plugin.json'))
+    ).not.toThrow();
   });
 });
