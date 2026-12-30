@@ -10,10 +10,9 @@ export const getAll = async (): Promise<StylebotOptions> => {
   // Older settings may still contain a separate-window position. Strip it
   // while normalizing any retired dock location to the in-page right dock.
   const dockLocation =
-    options.layout.dockLocation === 'left'
-      ? 'left'
-      : options.layout.dockLocation === 'floating'
-      ? 'floating'
+    options.layout.dockLocation === 'left' ||
+    options.layout.dockLocation === 'floating'
+      ? options.layout.dockLocation
       : 'right';
   const layout = Object.fromEntries(
     Object.entries(options.layout).filter(([key]) => key !== 'window')
