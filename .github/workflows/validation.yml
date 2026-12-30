@@ -28,11 +28,6 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Show formatted target files
-        run: |
-          yarn prettier src/apps/background/options.ts
-          yarn prettier src/apps/options/components/navigation/TheNavigationFooter.vue
-
       - name: Check formatting
         run: yarn format:check
 
