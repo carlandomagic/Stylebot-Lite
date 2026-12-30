@@ -1,68 +1,54 @@
 <template>
-  <div>
-    <!-- All kept mounted: moving or remounting a handle mid-drag drops its pointer capture. -->
-    <div
-      v-for="direction in directions"
-      v-show="floating || dockedDirections.includes(direction)"
-      :key="direction"
-      class="resize-handle"
-      :class="direction"
-      @pointerdown.stop="onPointerDown($event, direction)"
-      @pointermove.stop="onPointerMove"
-      @pointerup.stop="onPointerUp"
-      @pointercancel.stop="onPointerUp"
-      @lostpointercapture.stop="onPointerUp"
-    ></div>
-  </div>
+  <div
+    class="height-edge"
+    role="separator"
+    tabindex="0"
+    aria-orientation="horizontal"
+    :aria-label="t('resize_the_panel')"
+    :aria-valuenow="height"
+    :aria-valuemin="min"
+    :aria-valuemax="max"
+    @pointerdown.stop="onPointerDown"
+    @pointermove.stop="onPointerMove"
+    @pointerup.stop="onPointerUp"
+    @pointercancel.stop="onPointerUp"
+    @lostpointercapture.stop="onPointerUp"
+    @keydown="onKeydown"
+  ></div>
 </template>
 
 <script lang="ts">
 import Vue from 'vue';
 
-import {
-  DOCKED_RESIZE_DIRECTIONS,
-  DRAG_THRESHOLD,
-  RESIZE_DIRECTIONS,
-} from './floating-bounds';
-import type { ResizeDirection } from './floating-bounds';
+const DRAG_THRESHOLD = 4;
+const KEYBOARD_STEP = 16;
 
-type Press = {
-  x: number;
-  y: number;
-  direction: ResizeDirection;
-  resizing: boolean;
-};
+type Press = { y: number; height: number; resizing: boolean };
 
-/**
- * Edge and corner handles that report how far the pointer has dragged them.
- * Docked, the side edges are left to the width edge.
- */
 export default Vue.extend({
   name: 'PanelResizeHandles',
 
   props: {
-    floating: {
-      type: Boolean,
+    height: {
+      type: Number,
+      required: true,
+    },
+    min: {
+      type: Number,
+      required: true,
+    },
+    max: {
+      type: Number,
       required: true,
     },
   },
 
-  data(): { press: Press | null } {
-    return { press: null };
-  },
-
-  computed: {
-    directions(): Array<ResizeDirection> {
-      return RESIZE_DIRECTIONS;
-    },
-
-    dockedDirections(): Array<ResizeDirection> {
-      return DOCKED_RESIZE_DIRECTIONS;
-    },
+  data(): { press: Press | null; latest: number } {
+    return { press: null, latest: 0 };
   },
 
   methods: {
-    onPointerDown(event: PointerEvent, direction: ResizeDirection): void {
+    onPointerDown(event: PointerEvent): void {
       if (event.button !== 0) {
         return;
       }
@@ -70,11 +56,11 @@ export default Vue.extend({
       event.preventDefault();
       (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
       this.press = {
-        x: event.clientX,
         y: event.clientY,
-        direction,
+        height: this.height,
         resizing: false,
       };
+      this.latest = this.height;
     },
 
     onPointerMove(event: PointerEvent): void {
@@ -89,19 +75,22 @@ export default Vue.extend({
         return;
       }
 
-      const dx = event.clientX - press.x;
-      const dy = event.clientY - press.y;
+      const delta = event.clientY - press.y;
 
       if (!press.resizing) {
-        if (Math.hypot(dx, dy) < DRAG_THRESHOLD) {
+        if (Math.abs(delta) < DRAG_THRESHOLD) {
           return;
         }
 
         press.resizing = true;
-        this.$emit('start', press.direction);
+        this.$emit('start');
       }
 
-      this.$emit('resize', press.direction, dx, dy);
+      this.latest = Math.min(
+        this.max,
+        Math.max(this.min, Math.round(press.height + delta))
+      );
+      this.$emit('preview', this.latest);
     },
 
     onPointerUp(): void {
@@ -113,74 +102,57 @@ export default Vue.extend({
       this.press = null;
 
       if (press.resizing) {
-        this.$emit('end');
+        this.$emit('change', this.latest);
       }
+    },
+
+    onKeydown(event: KeyboardEvent): void {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      const grows = event.key === 'ArrowDown';
+      this.$emit(
+        'change',
+        Math.min(
+          this.max,
+          Math.max(this.min, this.height + (grows ? KEYBOARD_STEP : -KEYBOARD_STEP))
+        )
+      );
     },
   },
 });
 </script>
 
 <style lang="scss" scoped>
-.resize-handle {
+.height-edge {
   position: absolute;
+  right: 14px;
+  bottom: -5px;
+  left: 14px;
+  height: 10px;
+  cursor: ns-resize;
   touch-action: none;
+  z-index: 2;
+  outline: none;
 
-  &.n,
-  &.s {
-    right: 14px;
-    left: 14px;
-    height: 10px;
-    cursor: ns-resize;
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 1px;
+    opacity: 0;
+    content: '';
   }
 
-  &.e,
-  &.w {
-    top: 14px;
-    bottom: 14px;
-    width: 10px;
-    cursor: ew-resize;
-  }
-
-  &.ne,
-  &.nw,
-  &.se,
-  &.sw {
-    width: 18px;
-    height: 18px;
-  }
-
-  &.n,
-  &.ne,
-  &.nw {
-    top: -5px;
-  }
-
-  &.s,
-  &.se,
-  &.sw {
-    bottom: -5px;
-  }
-
-  &.e,
-  &.ne,
-  &.se {
-    right: -5px;
-  }
-
-  &.w,
-  &.nw,
-  &.sw {
-    left: -5px;
-  }
-
-  &.ne,
-  &.sw {
-    cursor: nesw-resize;
-  }
-
-  &.nw,
-  &.se {
-    cursor: nwse-resize;
+  &:focus-visible::after {
+    opacity: 1;
   }
 }
 </style>
