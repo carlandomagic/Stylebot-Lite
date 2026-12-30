@@ -50,20 +50,20 @@ import {
 export const initListeners = (): void => {
   // Runs on install and on every update.
   chrome.runtime.onInstalled.addListener(async ({ reason }) => {
-      refreshAllBadges();
+    refreshAllBadges();
 
-      if (reason === 'install' || reason === 'update') {
-        recordInstallTime();
-      }
+    if (reason === 'install' || reason === 'update') {
+      recordInstallTime();
+    }
 
-      if (reason === 'install') {
-        setNotification(getReleaseNotificationId(), true);
-      }
+    if (reason === 'install') {
+      setNotification(getReleaseNotificationId(), true);
+    }
 
-      if (reason === 'update') {
-        pruneRetired();
-        restoreOpenTabs();
-      }
+    if (reason === 'update') {
+      pruneRetired();
+      restoreOpenTabs();
+    }
   });
 
   // Style changes and options update the toolbar badge.
