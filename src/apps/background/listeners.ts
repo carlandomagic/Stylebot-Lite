@@ -49,8 +49,7 @@ import {
  */
 export const initListeners = (): void => {
   // Runs on install and on every update.
-  chrome.runtime.onInstalled.addListener(
-    async ({ reason }) => {
+  chrome.runtime.onInstalled.addListener(async ({ reason }) => {
       refreshAllBadges();
 
       if (reason === 'install' || reason === 'update') {
@@ -65,8 +64,7 @@ export const initListeners = (): void => {
         pruneRetired();
         restoreOpenTabs();
       }
-    }
-  );
+  });
 
   // Style changes and options update the toolbar badge.
   chrome.storage.onChanged.addListener((changes, area) => {
