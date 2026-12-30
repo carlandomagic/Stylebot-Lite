@@ -6,7 +6,10 @@ import { defaultOptions } from '@stylebot/settings';
  */
 export const getAll = async (): Promise<StylebotOptions> => {
   const items = await chrome.storage.local.get('options');
-  const options: StylebotOptions = { ...defaultOptions, ...items['options'] };
+  const options: StylebotOptions = {
+    ...defaultOptions,
+    ...items['options'],
+  };
   // Older settings may still contain a separate-window position. Strip it
   // while normalizing any retired dock location to the in-page right dock.
   const dockLocation =
