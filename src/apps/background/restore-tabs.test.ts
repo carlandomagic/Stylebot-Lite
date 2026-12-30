@@ -163,7 +163,12 @@ describe('restoreOpenTabs', () => {
 
   it('continues when a tab cannot receive the reopen message', async () => {
     sendMessage.mockImplementation((_tabId, _message, callback) => {
+      Object.defineProperty(chrome.runtime, 'lastError', {
+        value: { message: 'closed' },
+        configurable: true,
+      });
       callback?.();
+      delete (chrome.runtime as { lastError?: unknown }).lastError;
     });
 
     await expect(restoreOpenTabs([1, 2])).resolves.toBeUndefined();
