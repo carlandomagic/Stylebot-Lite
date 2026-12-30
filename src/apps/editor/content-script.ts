@@ -8,7 +8,6 @@ import { isStylableDocument } from '@stylebot/saved-styles';
 import type { TabMessage } from '@stylebot/types';
 import { runOncePerDocument } from '@stylebot/utils';
 
-
 import type { EditorApp } from './load-editor';
 import { isEditorLoading, loadEditor } from './load-editor';
 import { whenDomReady } from './utils/dom-ready';
