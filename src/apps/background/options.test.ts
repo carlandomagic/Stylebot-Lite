@@ -255,7 +255,6 @@ describe('pruneRetired', () => {
     expect(store.options).toEqual({
       layout: {
         width: 360,
-        height: 500,
         adjustPageLayout: false,
         dockLocation: 'right',
       },
