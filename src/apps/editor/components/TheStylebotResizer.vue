@@ -113,7 +113,7 @@ export default Vue.extend({
       );
     },
 
-    // In the page only as the side panel's fallback, the panel sits on the right.
+    // The docked panel sits on the selected side of the page.
     placement(): 'floating' | 'left' | 'right' {
       if (this.floating) {
         return 'floating';
