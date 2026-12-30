@@ -10,7 +10,6 @@ import {
   updateSelectorWithContextMenuSelector,
 } from './common';
 
-
 /**
  * Returns a handler for tab messages to the editor, which answers whether it
  * will respond asynchronously. Messages are held until `ready`, so one sent
