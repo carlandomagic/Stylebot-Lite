@@ -853,7 +853,6 @@ describe('actions', () => {
       });
       await actions.refreshComputedStyles({
         commit: mockCommit,
-        state,
         getters: { inspectedSelector: 'h1' },
       });
       resolveFirst({ 'font-size': '16px' });
