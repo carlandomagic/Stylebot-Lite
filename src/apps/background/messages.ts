@@ -18,7 +18,6 @@ import {
   deleteProfile,
   deleteStyle,
 } from './styles';
-import { supportsEditorWindow } from '@stylebot/utils';
 
 import {
   get as getOption,
@@ -46,12 +45,6 @@ import type {
   GetGoogleWebFontExists as GetGoogleWebFontExistsType,
   GetGoogleFontFile as GetGoogleFontFileType,
   AddRecentColor as AddRecentColorType,
-  OpenEditorWindow as OpenEditorWindowType,
-  ToggleEditorWindow as ToggleEditorWindowType,
-  CloseEditorWindow as CloseEditorWindowType,
-  GetIsEditorWindowOpen as GetIsEditorWindowOpenType,
-  GetIsEditorWindowOpenResponse,
-  GetSupportsEditorWindowResponse,
   GetAllOptionsResponse,
   GetAllStylesResponse,
   GetOptionResponse,
@@ -70,7 +63,6 @@ import {
   add as addRecentColorToHistory,
 } from './color-history';
 
-import * as editorWindow from './editor-window';
 import { openOptionsTab } from './options-tab';
 export const DisableStyle = async (
   message: DisableStyleType
