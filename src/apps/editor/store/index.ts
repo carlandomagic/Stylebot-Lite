@@ -34,16 +34,7 @@ export type CssSelectorMetadata = {
 };
 
 export type State = {
-  host: EditorHost;
   page: PageSnapshot;
-  // Whether the page can be reached: always in the page host; in the window
-  // host, whether the port to the tab is up.
-  pageConnected: boolean;
-  // Whether a separate window is attached to this page; page host only.
-  windowConnected: boolean;
-  // Window host: the tab this window edits.
-  tabId: number | null;
-  tab: EditorTab | null;
 
   url: string;
   css: string;
