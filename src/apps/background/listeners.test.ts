@@ -101,7 +101,7 @@ describe('onStartup', () => {
 
     await onStartup();
 
-    expect(restoreOpenTabs).toBeCalledWith({});
+    expect(restoreOpenTabs).toBeCalledWith();
   });
 });
 
