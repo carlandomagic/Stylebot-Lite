@@ -841,7 +841,6 @@ describe('actions', () => {
     });
 
     it('drops a read overtaken by a newer one', async () => {
-      const state = { ...mockState, activeSelector: 'h1' };
       let resolveFirst: (styles: Record<string, string>) => void = () =>
         undefined;
       mockBridge.getComputedStyles
@@ -850,7 +849,6 @@ describe('actions', () => {
 
       const first = actions.refreshComputedStyles({
         commit: mockCommit,
-        state,
         getters: { inspectedSelector: 'h1' },
       });
       await actions.refreshComputedStyles({
