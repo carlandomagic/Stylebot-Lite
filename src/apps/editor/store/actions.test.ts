@@ -45,8 +45,6 @@ const mockBridge = {
   getPageDeclarations: jest.fn(),
   getSelectorAlternatives: jest.fn(),
   countMatches: jest.fn(),
-  openInPage: jest.fn(),
-  focusPage: jest.fn(),
   on: jest.fn(),
 } as unknown as jest.Mocked<page.PageBridge>;
 
@@ -316,48 +314,21 @@ describe('actions', () => {
         future: [],
       });
       expect(mockCommit).toBeCalledWith('setActiveSelector', '');
-      expect(chromeUtils.closeEditorWindow).not.toBeCalled();
-    });
-
-    it('closes the window for the tab it edits in the window host', () => {
-      actions.closeStylebot({
-        state: { ...mockState, host: 'window', tabId: 7 },
-        commit: mockCommit,
-      });
-
-      expect(chromeUtils.closeEditorWindow).toBeCalledWith(7);
-      expect(mockCommit).not.toBeCalled();
     });
   });
 
   describe('setDockLocation', () => {
-    const from = (host: 'page' | 'window') => ({
-      state: { ...mockState, host, tabId: host === 'page' ? null : 7 },
-      commit: mockCommit,
-      dispatch: mockDispatch,
-    });
+    it('persists the dock choice without closing the in-page editor', () => {
+      actions.setDockLocation(
+        { state: mockState, dispatch: mockDispatch },
+        'left'
+      );
 
-    it('hides the page panel for a separate window', () => {
-      actions.setDockLocation(from('page'), 'window');
-
-      expect(chromeUtils.openEditorWindow).toBeCalledWith(undefined);
-      expect(mockCommit).toBeCalledWith('setVisible', false);
-    });
-
-    it('hands the window back to the page', () => {
-      actions.setDockLocation(from('window'), 'left');
-
-      expect(mockBridge.openInPage).toBeCalledWith('left');
-    });
-
-    it('only saves the choice when the editor is already there', () => {
-      actions.setDockLocation(from('page'), 'left');
-      actions.setDockLocation(from('window'), 'window');
-
-      expect(mockDispatch).toBeCalledTimes(2);
+      expect(mockDispatch).toBeCalledWith('setLayout', {
+        ...mockState.options.layout,
+        dockLocation: 'left',
+      });
       expect(mockCommit).not.toBeCalled();
-      expect(mockBridge.openInPage).not.toBeCalled();
-      expect(chromeUtils.openEditorWindow).not.toBeCalled();
     });
   });
 
@@ -476,27 +447,6 @@ describe('actions', () => {
       expect(mockCommit).not.toBeCalled();
     });
 
-    it('stops inspecting instead of closing the separate window', () => {
-      actions.escape({
-        state: { ...mockState, host: 'window', inspecting: true },
-        commit: mockCommit,
-        dispatch: mockDispatch,
-      });
-
-      expect(mockCommit).toBeCalledWith('setInspecting', false);
-      expect(mockDispatch).not.toBeCalled();
-    });
-
-    it('leaves the separate window open when there is nothing to back out of', () => {
-      actions.escape({
-        state: { ...mockState, host: 'window', inspecting: false },
-        commit: mockCommit,
-        dispatch: mockDispatch,
-      });
-
-      expect(mockCommit).not.toBeCalled();
-      expect(mockDispatch).not.toBeCalled();
-    });
   });
 
   describe('rememberFont', () => {
