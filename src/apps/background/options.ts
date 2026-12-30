@@ -2,20 +2,18 @@ import type { StylebotOptions } from '@stylebot/types';
 import { defaultOptions } from '@stylebot/settings';
 /**
  * Layers stored options over the defaults so keys added in later releases
- * (e.g. `appearance`) resolve on profiles whose options predate them.
+ * (e.g. \`appearance\`) resolve on profiles whose options predate them.
  */
 export const getAll = async (): Promise<StylebotOptions> => {
   const items = await chrome.storage.local.get('options');
   const options: StylebotOptions = { ...defaultOptions, ...items['options'] };
-  // Older settings may still contain a separate-window position. Strip it
-  // while normalizing any retired dock location to the in-page right dock.
-  const dockLocation =
-    options.layout.dockLocation === 'left' ||
-    options.layout.dockLocation === 'floating'
-      ? options.layout.dockLocation
-      : 'right';
+  // Older installs may have used floating or separate-window layouts. Keep
+  // their saved width and dock side, but normalize the panel to a hard dock.
+  const dockLocation = options.layout.dockLocation === 'left' ? 'left' : 'right';
   const layout = Object.fromEntries(
-    Object.entries(options.layout).filter(([key]) => key !== 'window')
+    Object.entries(options.layout).filter(
+      ([key]) => key !== 'window' && key !== 'floating'
+    )
   ) as StylebotOptions['layout'];
 
   return {
@@ -81,7 +79,9 @@ export const pruneRetired = (): Promise<void> => {
 
       if (layout) {
         options.layout = Object.fromEntries(
-          Object.entries(layout).filter(([name]) => name !== 'window')
+          Object.entries(layout).filter(
+            ([name]) => name !== 'window' && name !== 'floating'
+          )
         );
       }
 
