@@ -10,7 +10,11 @@ export const getAll = async (): Promise<StylebotOptions> => {
   // Older installs may have used floating or separate-window layouts. Keep
   // their saved width and dock side, but normalize the panel to a hard dock.
   const dockLocation = options.layout.dockLocation === 'left' ? 'left' : 'right';
-  const legacyFloating = options.layout.floating;
+  const legacyFloating = (
+    options.layout as StylebotOptions['layout'] & {
+      floating?: { height?: number };
+    }
+  ).floating;
   const layout = Object.fromEntries(
     Object.entries(options.layout).filter(
       ([key]) => key !== 'window' && key !== 'floating'
@@ -87,11 +91,20 @@ export const pruneRetired = (): Promise<void> => {
       const layout = options.layout as Record<string, unknown> | undefined;
 
       if (layout) {
+        const floating = layout.floating as
+          | { height?: unknown }
+          | undefined;
         const normalized = Object.fromEntries(
           Object.entries(layout).filter(
             ([name]) => name !== 'window' && name !== 'floating'
           )
         );
+        if (
+          typeof normalized.height !== 'number' &&
+          typeof floating?.height === 'number'
+        ) {
+          normalized.height = floating.height;
+        }
         normalized.dockLocation =
           normalized.dockLocation === 'left' ? 'left' : 'right';
         options.layout = normalized;
