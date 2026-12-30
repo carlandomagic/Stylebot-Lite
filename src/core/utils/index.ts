@@ -8,7 +8,6 @@ export type { TextPart } from './split-around';
 export { isMac } from './is-mac';
 export { isSaveShortcut } from './save-shortcut';
 export { isIPhone } from './is-iphone';
-export { supportsEditorWindow } from './editor-window-support';
 export {
   getPageSupport,
   getRestorePendingKey,
@@ -40,7 +39,6 @@ export {
   hasReleasePage,
   isMajorUpdate,
 } from './release';
-export { getSiteUrl } from './site-url';
 export { openOptionsPage, openFeedbackPage, openDonatePage } from './open-page';
 export { tryPermissionsCall } from './permissions';
 export { injectFontFaces } from './inject-font-faces';
