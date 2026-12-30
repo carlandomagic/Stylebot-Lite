@@ -438,7 +438,7 @@ export default {
 
     const selector = getters.inspectedSelector;
 
-    if (selector && state.pageConnected) {
+    if (selector) {
       try {
         declarations = await getPageBridge().getAppliedDeclarations(selector);
       } catch {
@@ -469,7 +469,7 @@ export default {
 
     const selector = getters.inspectedSelector;
 
-    if (selector && state.pageConnected) {
+    if (selector) {
       try {
         declarations = await getPageBridge().getPageDeclarations(selector);
       } catch {
