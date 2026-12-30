@@ -22,7 +22,12 @@ const isPanelShowing = (): boolean =>
 /**
  * Finds tabs that had the in-page editor open before an update or reload.
  */
-const findOpenEditors = async (): Promise<Set<number>> => {
+export type OpenEditors = Array<number>;
+
+/**
+ * Finds the tabs that had the in-page editor open before an update or reload.
+ */
+export const findOpenEditors = async (): Promise<OpenEditors> => {
   const tabs = await chrome.tabs.query({});
   const open = await Promise.all(
     tabs.map(async ({ id }) => {
@@ -43,17 +48,20 @@ const findOpenEditors = async (): Promise<Set<number>> => {
     })
   );
 
-  return new Set(open.filter((id): id is number => id !== undefined));
+  return open.filter((id): id is number => id !== undefined);
 };
 
 /**
  * Reopens the in-page editor after its old content script has been replaced.
  */
-const reopenEditor = async (tabId: number): Promise<void> => {
-  await chrome.tabs.sendMessage(tabId, { name: 'OpenStylebot' }).catch(() => {
-    // The tab closed meanwhile, or the page cannot receive extension messages.
+const reopenEditor = (tabId: number): Promise<void> =>
+  new Promise(resolve => {
+    chrome.tabs.sendMessage(tabId, { name: 'OpenStylebot' }, () => {
+      // Read lastError to consume a closed tab or an unavailable page.
+      void chrome.runtime.lastError;
+      resolve();
+    });
   });
-};
 
 /**
  * Runs the scripts in a tab, unless its page already answers this copy of
@@ -166,16 +174,20 @@ const restoreNow = async (
  * Restores active tabs immediately and defers other tabs until first shown,
  * so an update doesn't run the scripts in every tab at once.
  */
-const restore = async (found: Promise<TabScripts>): Promise<void> => {
+const restore = async (
+  found: Promise<TabScripts>,
+  knownOpenEditors?: OpenEditors
+): Promise<void> => {
   const [tabScripts, openEditors] = await Promise.all([
     found,
-    findOpenEditors(),
+    knownOpenEditors ?? findOpenEditors(),
   ]);
+  const openEditorIds = new Set(openEditors);
   const tabsInView: TabScripts = new Map();
   const pendingTabs: TabScripts = new Map();
 
   tabScripts.forEach((entry, tabId) => {
-    const inView = entry.tab.active || openEditors.has(tabId);
+    const inView = entry.tab.active || openEditorIds.has(tabId);
 
     if (inView) {
       tabsInView.set(tabId, entry);
@@ -186,11 +198,11 @@ const restore = async (found: Promise<TabScripts>): Promise<void> => {
 
   await savePendingTabs(pendingTabs);
 
-  const tabIds = new Set([...tabsInView.keys(), ...openEditors]);
+  const tabIds = new Set([...tabsInView.keys(), ...openEditorIds]);
   await Promise.all([
     restoreShownMeanwhile(pendingTabs),
     ...Array.from(tabIds, tabId =>
-      restoreNow(tabId, tabsInView.get(tabId), openEditors.has(tabId))
+      restoreNow(tabId, tabsInView.get(tabId), openEditorIds.has(tabId))
     ),
   ]);
 };
@@ -202,7 +214,7 @@ let restoring = Promise.resolve();
  * Visible tabs and tabs with the editor open are restored now; the rest wait
  * until first shown.
  */
-export const restoreOpenTabs = (): Promise<void> => {
+export const restoreOpenTabs = (openEditors?: OpenEditors): Promise<void> => {
   if (!chrome.scripting) {
     return Promise.resolve();
   }
@@ -212,7 +224,7 @@ export const restoreOpenTabs = (): Promise<void> => {
   const found = findTabScripts();
 
   restoring = restoring
-    .then(() => restore(found))
+    .then(() => restore(found, openEditors))
     .catch(e => console.error('Stylebot: could not restore open tabs', e));
   return restoring;
 };
