@@ -28,9 +28,6 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Print canonical formatted editor source
-        run: yarn prettier src/apps/monaco-iframe/MonacoEditorIframe.ts
-
       - name: Check formatting
         run: yarn format:check
 
