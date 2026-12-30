@@ -1,8 +1,14 @@
 <template>
   <div class="footer">
     <div class="links">
-      <a target="_blank" href="https://github.com/carlandomagic/Stylebot-Lite">{{ t('github') }}</a>
-      <a target="_blank" href="https://github.com/carlandomagic/Stylebot-Lite/issues">{{ t('send_feedback') }}</a>
+      <a
+        target="_blank"
+        href="https://github.com/carlandomagic/Stylebot-Lite"
+      >{{ t('github') }}</a>
+      <a
+        target="_blank"
+        href="https://github.com/carlandomagic/Stylebot-Lite/issues"
+      >{{ t('send_feedback') }}</a>
     </div>
     <span class="version">v{{ version }}</span>
   </div>
