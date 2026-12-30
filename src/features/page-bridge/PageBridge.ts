@@ -31,8 +31,7 @@ export type PageBridgeEvents = {
 };
 
 /**
- * Everything the editor does to the page it styles. The in-page editor
- * talks to the document directly; other hosts route through a tab port.
+ * Everything the editor does to the page it styles, through its local bridge.
  */
 export type PageBridge = {
   /**
@@ -41,8 +40,7 @@ export type PageBridge = {
   getSnapshot(): Promise<PageSnapshot>;
 
   /**
-   * The same facts read right now, for hosts that share the page's document;
-   * absent when the page is only reachable asynchronously.
+   * The same facts read synchronously from the page.
    */
   getSnapshotSync?(): PageSnapshot;
 
