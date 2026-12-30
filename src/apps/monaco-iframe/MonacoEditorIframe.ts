@@ -145,9 +145,8 @@ class MonacEditorIframe {
    */
   shouldUsePlainTextEditor(): boolean {
     return (
-      window.innerWidth <= 600 ||
-      (typeof window.matchMedia === 'function' &&
-        window.matchMedia('(pointer: coarse)').matches)
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse)').matches
     );
   }
 
