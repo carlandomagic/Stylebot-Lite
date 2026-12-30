@@ -205,7 +205,9 @@ export const OpenDonatePage = (): void => {
 };
 
 export const OpenFeedbackPage = (): void => {
-  chrome.tabs.create({ url: 'https://github.com/carlandomagic/Stylebot-Lite/issues' });
+  chrome.tabs.create({
+    url: 'https://github.com/carlandomagic/Stylebot-Lite/issues',
+  });
 };
 
 export const SetOption = async (
