@@ -144,10 +144,7 @@ class MonacEditorIframe {
    * on phones; desktop devices retain the full Monaco editor.
    */
   shouldUsePlainTextEditor(): boolean {
-    return (
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(pointer: coarse)').matches
-    );
+    return typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
   }
 
   initPlainTextEditor(): void {
