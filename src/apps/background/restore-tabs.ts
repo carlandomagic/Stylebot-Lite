@@ -1,11 +1,5 @@
 import { getPageSupport, getRestorePendingKey } from '@stylebot/utils';
 
-import * as editorWindow from './editor-window';
-
-export type EditorHost = 'page' | 'window';
-
-export type OpenEditors = Record<number, EditorHost>;
-
 /**
  * Whether the page has Stylebot's panel showing. Runs inside the page, where
  * the panel's host element is readable by any copy of the script, including
@@ -13,25 +7,6 @@ export type OpenEditors = Record<number, EditorHost>;
  */
 const isPanelShowing = (): boolean =>
   !!document.getElementById('stylebot')?.shadowRoot?.querySelector('.stylebot');
-
-const findHost = async (tabId: number): Promise<EditorHost | undefined> => {
-  const isWindowOpen = await editorWindow.isOpen(tabId);
-  if (isWindowOpen) {
-    return 'window';
-  }
-
-  try {
-    const [result] = await chrome.scripting.executeScript({
-      target: { tabId },
-      func: isPanelShowing,
-    });
-
-    return result?.result ? 'page' : undefined;
-  } catch {
-    // A page the extension can't script, or one closed meanwhile.
-    return undefined;
-  }
-};
 
 /**
  * Records where Stylebot is open in each tab, to open it again after a
@@ -57,18 +32,6 @@ export const findOpenEditors = async (): Promise<OpenEditors> => {
   );
 
   return found;
-};
-
-const reopen = async (tabId: number, host: EditorHost): Promise<void> => {
-  try {
-    if (host === 'page') {
-      await chrome.tabs.sendMessage(tabId, { name: 'OpenStylebot' });
-    } else if (host === 'window') {
-      await editorWindow.open(tabId);
-    }
-  } catch {
-    // The tab closed meanwhile, or the browser refused.
-  }
 };
 
 type ContentScript = NonNullable<
@@ -179,15 +142,10 @@ const restoreShownMeanwhile = async (
  */
 const restoreNow = async (
   tabId: number,
-  entry?: TabEntry,
-  host?: EditorHost
+  entry?: TabEntry
 ): Promise<void> => {
   if (entry) {
     await inject(entry.tab, entry.scripts);
-  }
-
-  if (host) {
-    await reopen(tabId, host);
   }
 };
 
@@ -196,17 +154,13 @@ const restoreNow = async (
  * tab of each window and the tabs with the editor. The rest wait until they
  * are first shown, so an update doesn't run the scripts in every tab at once.
  */
-const restore = async (
-  found: Promise<TabScripts>,
-  open?: OpenEditors
-): Promise<void> => {
+const restore = async (found: Promise<TabScripts>): Promise<void> => {
   const tabScripts = await found;
-  const editors = open ?? (await findOpenEditors());
   const tabsInView: TabScripts = new Map();
   const pendingTabs: TabScripts = new Map();
 
   tabScripts.forEach((entry, tabId) => {
-    const inView = entry.tab.active || !!editors[tabId];
+    const inView = entry.tab.active;
 
     if (inView) {
       tabsInView.set(tabId, entry);
@@ -217,16 +171,9 @@ const restore = async (
 
   await savePendingTabs(pendingTabs);
 
-  const tabIds = new Set([
-    ...tabsInView.keys(),
-    ...Object.keys(editors).map(Number),
-  ]);
-
   await Promise.all([
     restoreShownMeanwhile(pendingTabs),
-    ...Array.from(tabIds, tabId =>
-      restoreNow(tabId, tabsInView.get(tabId), editors[tabId])
-    ),
+    ...Array.from(tabsInView, ([tabId, entry]) => restoreNow(tabId, entry)),
   ]);
 };
 
@@ -236,7 +183,7 @@ let restoring = Promise.resolve();
  * Puts Stylebot into open tabs after an update, reload or browser startup, and
  * reopens the editor where it was open. Visible tabs are done now, the rest later.
  */
-export const restoreOpenTabs = (open?: OpenEditors): Promise<void> => {
+export const restoreOpenTabs = (): Promise<void> => {
   if (!chrome.scripting) {
     return Promise.resolve();
   }
@@ -246,7 +193,7 @@ export const restoreOpenTabs = (open?: OpenEditors): Promise<void> => {
   const found = findTabScripts();
 
   restoring = restoring
-    .then(() => restore(found, open))
+    .then(() => restore(found))
     .catch(e => console.error('Stylebot: could not restore open tabs', e));
   return restoring;
 };
