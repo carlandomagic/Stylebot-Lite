@@ -171,7 +171,6 @@ describe('getAll', () => {
       options: {
         layout: {
           width: 420,
-          height: 520,
           adjustPageLayout: true,
           dockLocation: 'floating',
           floating: { left: 30, top: 40, width: 420, height: 520 },
