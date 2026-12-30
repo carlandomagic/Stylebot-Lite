@@ -446,7 +446,6 @@ describe('actions', () => {
       expect(mockDispatch).toBeCalledWith('closeStylebot');
       expect(mockCommit).not.toBeCalled();
     });
-
   });
 
   describe('rememberFont', () => {
