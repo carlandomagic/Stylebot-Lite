@@ -13,8 +13,8 @@ export const getAll = async (): Promise<StylebotOptions> => {
     options.layout.dockLocation === 'left'
       ? 'left'
       : options.layout.dockLocation === 'floating'
-        ? 'floating'
-        : 'right';
+      ? 'floating'
+      : 'right';
   const layout = Object.fromEntries(
     Object.entries(options.layout).filter(([key]) => key !== 'window')
   ) as StylebotOptions['layout'];
