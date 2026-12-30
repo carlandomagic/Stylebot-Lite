@@ -9,7 +9,7 @@ export const getReleaseNotificationId = (): NotificationId => {
 };
 
 const getMajorVersion = (version?: string): number | undefined => {
-  const match = /^(\\d+)(\\.\\d+)*$/.exec(version?.trim() ?? '');
+  const match = /^(\d+)(\.\d+)*$/.exec(version?.trim() ?? '');
   return match ? Number(match[1]) : undefined;
 };
 
