@@ -9,9 +9,7 @@
         <div
           class="stylebot-body"
           :class="{ 'stable-gutter': mode === 'basic' }"
-          :style="
-            colorPickerVisible ? 'pointer-events: none' : ''
-          "
+          :style="colorPickerVisible ? 'pointer-events: none' : ''"
         >
           <the-basic-editor v-if="mode === 'basic'" />
 
