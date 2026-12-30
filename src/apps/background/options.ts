@@ -63,7 +63,7 @@ export const set = (
  * options don't linger in storage.
  */
 export const pruneRetired = (): Promise<void> => {
-  pendingWrite = pendingWrite.then(async () => {
+  pendingWrite = pendingWrite.catch(() => undefined).then(async () => {
     const items = await chrome.storage.local.get('options');
     const stored = items['options'];
     if (!stored) {
