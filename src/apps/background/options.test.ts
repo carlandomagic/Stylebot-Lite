@@ -246,7 +246,7 @@ describe('pruneRetired', () => {
         width: 360,
         height: 500,
         adjustPageLayout: false,
-        dockLocation: 'right',
+        dockLocation: 'floating',
         floating: { left: 40, top: 60, width: 360, height: 500 },
       },
     };
