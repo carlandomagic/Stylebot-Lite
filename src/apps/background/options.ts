@@ -50,11 +50,11 @@ export const set = (
     .catch(() => undefined)
     .then(async () => {
     const options = {
-      ...(await getAll()),
-      [name]: value,
-    };
+        ...(await getAll()),
+        [name]: value,
+      };
 
-    await chrome.storage.local.set({ options });
+      await chrome.storage.local.set({ options });
   });
 
   return pendingWrite;
@@ -69,25 +69,25 @@ export const pruneRetired = (): Promise<void> => {
     .catch(() => undefined)
     .then(async () => {
     const items = await chrome.storage.local.get('options');
-    const stored = items['options'];
-    if (!stored) {
-      return;
-    }
+      const stored = items['options'];
+      if (!stored) {
+        return;
+      }
 
-    const options = Object.fromEntries(
-      Object.entries(stored).filter(([name]) => name in defaultOptions)
-    );
-    const layout = options.layout as Record<string, unknown> | undefined;
-
-    if (layout) {
-      options.layout = Object.fromEntries(
-        Object.entries(layout).filter(([name]) => name !== 'window')
+      const options = Object.fromEntries(
+        Object.entries(stored).filter(([name]) => name in defaultOptions)
       );
-    }
+      const layout = options.layout as Record<string, unknown> | undefined;
 
-    if (JSON.stringify(options) !== JSON.stringify(stored)) {
-      await chrome.storage.local.set({ options });
-    }
+      if (layout) {
+        options.layout = Object.fromEntries(
+          Object.entries(layout).filter(([name]) => name !== 'window')
+        );
+      }
+
+      if (JSON.stringify(options) !== JSON.stringify(stored)) {
+        await chrome.storage.local.set({ options });
+      }
   });
 
   return pendingWrite;
