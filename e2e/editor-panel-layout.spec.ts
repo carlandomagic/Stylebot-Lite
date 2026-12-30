@@ -33,16 +33,28 @@ test('docked width, height, and side persist across mode changes and reopening',
   let box = (await panel.boundingBox())!;
   const widthEdge = panel.locator('.width-edge');
   const widthHandle = await widthEdge.boundingBox();
-  await page.mouse.move(widthHandle!.x + widthHandle!.width / 2, box.y + 200);
+  await page.mouse.move(
+    widthHandle!.x + widthHandle!.width / 2,
+    box.y + 200
+  );
   await page.mouse.down();
-  await page.mouse.move(widthHandle!.x + widthHandle!.width / 2 + 70, box.y + 200);
+  await page.mouse.move(
+    widthHandle!.x + widthHandle!.width / 2 + 70,
+    box.y + 200
+  );
   await page.mouse.up();
 
   box = (await panel.boundingBox())!;
   const heightHandle = await panel.locator('.height-edge').boundingBox();
-  await page.mouse.move(heightHandle!.x + heightHandle!.width / 2, heightHandle!.y + heightHandle!.height / 2);
+  await page.mouse.move(
+    heightHandle!.x + heightHandle!.width / 2,
+    heightHandle!.y + heightHandle!.height / 2
+  );
   await page.mouse.down();
-  await page.mouse.move(heightHandle!.x + heightHandle!.width / 2, heightHandle!.y + heightHandle!.height / 2 - 110);
+  await page.mouse.move(
+    heightHandle!.x + heightHandle!.width / 2,
+    heightHandle!.y + heightHandle!.height / 2 - 110
+  );
   await page.mouse.up();
 
   await expect(panel).not.toHaveClass(/floating/);
