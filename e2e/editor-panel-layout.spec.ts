@@ -1,14 +1,7 @@
 import { test, expect } from './fixtures';
 import { openEditor } from './helpers';
 
-const PAGE_HTML = \`
-  <!doctype html>
-  <html>
-    <body>
-      <h1>Test page</h1>
-    </body>
-  </html>
-\`;
+const PAGE_HTML = '<!doctype html><html><body><h1>Test page</h1></body></html>';
 
 test('docked width, height, and side persist across mode changes and reopening', async ({
   context,
