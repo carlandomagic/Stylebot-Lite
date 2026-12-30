@@ -74,8 +74,15 @@ export const pruneRetired = (): Promise<void> => {
     const options = Object.fromEntries(
       Object.entries(stored).filter(([name]) => name in defaultOptions)
     );
+    const layout = options.layout as Record<string, unknown> | undefined;
 
-    if (Object.keys(options).length !== Object.keys(stored).length) {
+    if (layout) {
+      options.layout = Object.fromEntries(
+        Object.entries(layout).filter(([name]) => name !== 'window')
+      );
+    }
+
+    if (JSON.stringify(options) !== JSON.stringify(stored)) {
       await chrome.storage.local.set({ options });
     }
   });
