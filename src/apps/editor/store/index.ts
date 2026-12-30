@@ -22,23 +22,6 @@ import mutations from './mutations';
 import type { UndoStack } from './undo-stack';
 import { emptyUndoStack } from './undo-stack';
 
-/**
- * Where the editor UI lives: injected into the styled page itself or in a
- * separate extension window, driving that page over a tab port.
- */
-export type EditorHost = 'page' | 'window';
-
-/**
- * What the browser knows about the styled tab, for the window host to show
- * which tab it belongs to.
- */
-export type EditorTab = {
-  title: string;
-  favIconUrl: string;
-  // Whether it is the selected tab of its window right now.
-  active: boolean;
-};
-
 export type EditorProfile = {
   id: string;
   name: string;
@@ -94,17 +77,12 @@ export type State = {
   editorCommands: StylebotEditorCommands;
 };
 
-export const createStore = (host: EditorHost): Store<State> => {
+export const createStore = (): Store<State> => {
   Vue.use(Vuex);
 
   return new Vuex.Store<State>({
     state: {
-      host,
       page: emptyPageSnapshot(),
-      pageConnected: host === 'page',
-      windowConnected: false,
-      tabId: null,
-      tab: null,
 
       css: '',
       profiles: [{ id: DEFAULT_PROFILE_ID, name: '' }],
