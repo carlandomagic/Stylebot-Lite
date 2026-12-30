@@ -18,7 +18,7 @@ import {
   deleteProfile,
   deleteStyle,
 } from './styles';
-import { getFeedbackUrl, supportsEditorWindow } from '@stylebot/utils';
+import { supportsEditorWindow } from '@stylebot/utils';
 
 import {
   get as getOption,
@@ -205,7 +205,7 @@ export const OpenDonatePage = (): void => {
 };
 
 export const OpenFeedbackPage = (): void => {
-  chrome.tabs.create({ url: getFeedbackUrl() });
+  chrome.tabs.create({ url: 'https://github.com/carlandomagic/Stylebot-Lite/issues' });
 };
 
 export const SetOption = async (
