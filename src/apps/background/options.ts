@@ -49,13 +49,13 @@ export const set = (
   pendingWrite = pendingWrite
     .catch(() => undefined)
     .then(async () => {
-    const options = {
+      const options = {
         ...(await getAll()),
         [name]: value,
       };
 
       await chrome.storage.local.set({ options });
-  });
+    });
 
   return pendingWrite;
 };
@@ -68,7 +68,7 @@ export const pruneRetired = (): Promise<void> => {
   pendingWrite = pendingWrite
     .catch(() => undefined)
     .then(async () => {
-    const items = await chrome.storage.local.get('options');
+      const items = await chrome.storage.local.get('options');
       const stored = items['options'];
       if (!stored) {
         return;
@@ -88,7 +88,7 @@ export const pruneRetired = (): Promise<void> => {
       if (JSON.stringify(options) !== JSON.stringify(stored)) {
         await chrome.storage.local.set({ options });
       }
-  });
+    });
 
   return pendingWrite;
 };
