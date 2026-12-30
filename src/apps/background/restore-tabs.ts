@@ -20,7 +20,7 @@ const isPanelShowing = (): boolean =>
   !!document.getElementById('stylebot')?.shadowRoot?.querySelector('.stylebot');
 
 /**
- * Finds tabs that had the in-page editor open before an update or reload.
+ * Tab IDs whose in-page editor was open before an update or reload.
  */
 export type OpenEditors = Array<number>;
 
