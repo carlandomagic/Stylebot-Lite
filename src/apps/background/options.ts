@@ -78,11 +78,14 @@ export const pruneRetired = (): Promise<void> => {
       const layout = options.layout as Record<string, unknown> | undefined;
 
       if (layout) {
-        options.layout = Object.fromEntries(
+        const normalized = Object.fromEntries(
           Object.entries(layout).filter(
             ([name]) => name !== 'window' && name !== 'floating'
           )
         );
+        normalized.dockLocation =
+          normalized.dockLocation === 'left' ? 'left' : 'right';
+        options.layout = normalized;
       }
 
       if (JSON.stringify(options) !== JSON.stringify(stored)) {
