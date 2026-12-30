@@ -81,8 +81,10 @@ const sendCss = (css: string) =>
 describe('MonacoEditorIframe', () => {
   let fake: ReturnType<typeof createFakeEditor>;
   let posted: Array<{ type: string; css?: string }>;
+  let originalMatchMedia: PropertyDescriptor | undefined;
 
   beforeEach(() => {
+    originalMatchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia');
     fake = createFakeEditor();
     posted = [];
     document.body.innerHTML = '<div id="container"></div>';
@@ -131,15 +133,20 @@ describe('MonacoEditorIframe', () => {
       configurable: true,
       value: 1024,
     });
+    if (originalMatchMedia) {
+      Object.defineProperty(window, 'matchMedia', originalMatchMedia);
+    } else {
+      delete (window as Partial<Window>).matchMedia;
+    }
   });
 
   const cssUpdates = () =>
     posted.filter(message => message.type === 'stylebotMonacoIframeCssUpdated');
 
   it('uses a native text editor on narrow screens with ordinary text editing', () => {
-    Object.defineProperty(window, 'innerWidth', {
+    Object.defineProperty(window, 'matchMedia', {
       configurable: true,
-      value: 390,
+      value: jest.fn().mockReturnValue({ matches: true }),
     });
     new MonacoEditorIframe();
 
