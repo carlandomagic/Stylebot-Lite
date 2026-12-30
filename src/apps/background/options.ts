@@ -46,7 +46,9 @@ export const set = (
   name: keyof StylebotOptions,
   value: StylebotOptions[keyof StylebotOptions]
 ): Promise<void> => {
-  pendingWrite = pendingWrite.catch(() => undefined).then(async () => {
+  pendingWrite = pendingWrite
+    .catch(() => undefined)
+    .then(async () => {
     const options = {
       ...(await getAll()),
       [name]: value,
@@ -63,7 +65,9 @@ export const set = (
  * options don't linger in storage.
  */
 export const pruneRetired = (): Promise<void> => {
-  pendingWrite = pendingWrite.catch(() => undefined).then(async () => {
+  pendingWrite = pendingWrite
+    .catch(() => undefined)
+    .then(async () => {
     const items = await chrome.storage.local.get('options');
     const stored = items['options'];
     if (!stored) {
