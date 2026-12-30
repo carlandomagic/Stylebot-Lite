@@ -23,16 +23,11 @@
 import Vue from 'vue';
 import type { PropType } from 'vue';
 
-import { DRAG_THRESHOLD } from './floating-bounds';
-
+const DRAG_THRESHOLD = 4;
 const KEYBOARD_STEP = 16;
 
 type Press = { x: number; width: number; resizing: boolean };
 
-/**
- * The docked panel's inner edge, which changes its width. Emits the width
- * as it's dragged (preview) and once it's let go (change).
- */
 export default Vue.extend({
   name: 'PanelWidthEdge',
 
@@ -41,18 +36,14 @@ export default Vue.extend({
       type: Number,
       required: true,
     },
-
     min: {
       type: Number,
       required: true,
     },
-
     max: {
       type: Number,
       required: true,
     },
-
-    // The panel's side the edge sits on, which faces the page.
     side: {
       type: String as PropType<'left' | 'right'>,
       required: true,
