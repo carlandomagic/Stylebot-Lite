@@ -13,6 +13,49 @@ const getContentScripts = (): Array<ContentScript> =>
   chrome.runtime.getManifest().content_scripts ?? [];
 
 /**
+ * Whether a page has the in-page editor showing. The panel host remains
+ * readable across extension updates, including from the previous release.
+ */
+const isPanelShowing = (): boolean =>
+  !!document.getElementById('stylebot')?.shadowRoot?.querySelector('.stylebot');
+
+/**
+ * Finds tabs that had the in-page editor open before an update or reload.
+ */
+const findOpenEditors = async (): Promise<Set<number>> => {
+  const tabs = await chrome.tabs.query({});
+  const open = await Promise.all(
+    tabs.map(async ({ id }) => {
+      if (id === undefined) {
+        return undefined;
+      }
+
+      try {
+        const [result] = await chrome.scripting.executeScript({
+          target: { tabId: id },
+          func: isPanelShowing,
+        });
+
+        return result?.result ? id : undefined;
+      } catch {
+        return undefined;
+      }
+    })
+  );
+
+  return new Set(open.filter((id): id is number => id !== undefined));
+};
+
+/**
+ * Reopens the in-page editor after its old content script has been replaced.
+ */
+const reopenEditor = async (tabId: number): Promise<void> => {
+  await chrome.tabs.sendMessage(tabId, { name: 'OpenStylebot' }).catch(() => {
+    // The tab closed meanwhile, or the page cannot receive extension messages.
+  });
+};
+
+/**
  * Runs the scripts in a tab, unless its page already answers this copy of
  * Stylebot, as one loaded since the reload or update does.
  */
@@ -107,10 +150,15 @@ const restoreShownMeanwhile = async (
  */
 const restoreNow = async (
   tabId: number,
-  entry?: TabEntry
+  entry?: TabEntry,
+  editorWasOpen = false
 ): Promise<void> => {
   if (entry) {
     await inject(entry.tab, entry.scripts);
+  }
+
+  if (editorWasOpen) {
+    await reopenEditor(tabId);
   }
 };
 
@@ -119,12 +167,15 @@ const restoreNow = async (
  * so an update doesn't run the scripts in every tab at once.
  */
 const restore = async (found: Promise<TabScripts>): Promise<void> => {
-  const tabScripts = await found;
+  const [tabScripts, openEditors] = await Promise.all([
+    found,
+    findOpenEditors(),
+  ]);
   const tabsInView: TabScripts = new Map();
   const pendingTabs: TabScripts = new Map();
 
   tabScripts.forEach((entry, tabId) => {
-    const inView = entry.tab.active;
+    const inView = entry.tab.active || openEditors.has(tabId);
 
     if (inView) {
       tabsInView.set(tabId, entry);
@@ -135,9 +186,12 @@ const restore = async (found: Promise<TabScripts>): Promise<void> => {
 
   await savePendingTabs(pendingTabs);
 
+  const tabIds = new Set([...tabsInView.keys(), ...openEditors]);
   await Promise.all([
     restoreShownMeanwhile(pendingTabs),
-    ...Array.from(tabsInView, ([tabId, entry]) => restoreNow(tabId, entry)),
+    ...Array.from(tabIds, tabId =>
+      restoreNow(tabId, tabsInView.get(tabId), openEditors.has(tabId))
+    ),
   ]);
 };
 
@@ -145,7 +199,8 @@ let restoring = Promise.resolve();
 
 /**
  * Restores content scripts after an update, reload or browser startup.
- * Visible tabs are restored now; the rest are restored when first shown.
+ * Visible tabs and tabs with the editor open are restored now; the rest wait
+ * until first shown.
  */
 export const restoreOpenTabs = (): Promise<void> => {
   if (!chrome.scripting) {
