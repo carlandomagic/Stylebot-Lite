@@ -4,54 +4,22 @@ import * as editorWindow from './editor-window';
 import { restoreOpenTabs, restoreTab } from './restore-tabs';
 
 import {
-  GetOption,
-  SetOption,
-  GetAllOptions,
-  OpenOptionsPage,
-  OpenDonatePage,
-  OpenFeedbackPage,
-  SetStyle,
-  MoveStyle,
-  GetAllStyles,
-  SetAllStyles,
-  GetStylesForPage,
-  EnableStyle,
-  DisableStyle,
-  SetActiveProfile,
-  SetStyleOption,
-  CreateProfile,
-  RenameProfile,
-  DeleteProfile,
-  DeleteStyle,
-  GetImportCss,
-  GetCompiledStyles,
-  GetGoogleWebFontExists,
-  GetGoogleFontFile,
-  GetRecentColors,
-  AddRecentColor,
-  OpenEditorWindow,
-  ToggleEditorWindow,
-  CloseEditorWindow,
-  GetIsEditorWindowOpen,
-  GetSupportsEditorWindow,
+  GetOption, SetOption, GetAllOptions, OpenOptionsPage, OpenDonatePage,
+  OpenFeedbackPage, SetStyle, MoveStyle, GetAllStyles, SetAllStyles,
+  GetStylesForPage, EnableStyle, DisableStyle, SetActiveProfile,
+  SetStyleOption, CreateProfile, RenameProfile, DeleteProfile, DeleteStyle,
+  GetImportCss, GetCompiledStyles, GetGoogleWebFontExists, GetGoogleFontFile,
+  GetRecentColors, AddRecentColor, OpenEditorWindow, ToggleEditorWindow,
+  CloseEditorWindow, GetIsEditorWindowOpen, GetSupportsEditorWindow,
 } from './messages';
 
 import { get as getOption, pruneRetired } from './options';
 import type {
-  TabUpdated,
-  BackgroundPageMessage,
-  BackgroundPageMessageResponse,
+  TabUpdated, BackgroundPageMessage, BackgroundPageMessageResponse,
 } from '@stylebot/types';
 
 import {
-  setNotification,
-  getExtensionVersion,
-  getReleaseNotificationId,
-  getReleaseUrl,
-  hasReleasePage,
-  isMajorUpdate,
-  recordInstallTime,
-  getSiteUrl,
+  setNotification, getReleaseNotificationId, recordInstallTime,
 } from '@stylebot/utils';
 
 /**
@@ -59,64 +27,38 @@ import {
  * synchronously when the service worker starts, for Chrome to wake it for them.
  */
 export const initListeners = (): void => {
-  // Runs on install and on every update.
-  chrome.runtime.onInstalled.addListener(
-    async ({ reason, previousVersion }) => {
-      refreshAllBadges();
+  chrome.runtime.onInstalled.addListener(({ reason }) => {
+    refreshAllBadges();
 
-      if (reason === 'install' || reason === 'update') {
-        recordInstallTime();
-      }
-
-      if (reason === 'install') {
-        chrome.tabs.create({
-          url: getSiteUrl('/welcome'),
-        });
-
-        setNotification(getReleaseNotificationId(), true);
-      }
-
-      if (reason === 'update') {
-        pruneRetired();
-        // Before the release page opens, which gets the new content scripts.
-        restoreOpenTabs();
-
-        if (
-          isMajorUpdate(previousVersion, getExtensionVersion()) &&
-          hasReleasePage()
-        ) {
-          chrome.tabs.create({ url: getReleaseUrl(), active: false });
-          setNotification(getReleaseNotificationId(), true);
-        }
-      }
+    if (reason === 'install' || reason === 'update') {
+      recordInstallTime();
     }
-  );
 
-  // Style changes and options update the toolbar badge.
+    if (reason === 'install') {
+      setNotification(getReleaseNotificationId(), true);
+    }
+
+    if (reason === 'update') {
+      pruneRetired();
+      restoreOpenTabs();
+    }
+  });
+
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'local') {
-      return;
-    }
+    if (area !== 'local') return;
 
     const { options, styles } = changes;
     const badgeOptionChanged =
       !!options?.oldValue?.activeStyleBadge !==
       !!options?.newValue?.activeStyleBadge;
 
-    if (styles || badgeOptionChanged) {
-      refreshAllBadges();
-    }
+    if (styles || badgeOptionChanged) refreshAllBadges();
   });
 
-  // Pick up what other devices pushed while the browser was closed.
   chrome.runtime.onStartup.addListener(async () => {
-    // The browser can load its first tabs before it runs content scripts in
-    // them. No editors are open at startup.
     restoreOpenTabs({});
   });
 
-  // When an existing tab is updated, refresh the context-menu.
-  // A closed tab takes its editor window with it; a closed window is forgotten.
   chrome.tabs.onRemoved.addListener(tabId => {
     editorWindow.close(tabId);
   });
@@ -125,60 +67,38 @@ export const initListeners = (): void => {
     editorWindow.forgetWindow(windowId);
   });
 
-  // Navigating clears a tab's badge, sometimes after the new url is reported,
-  // so it's set again when the page finishes loading.
   chrome.tabs.onUpdated.addListener((_tabId, { status, url }, tab) => {
-    if (url || status === 'complete') {
-      refreshBadge(tab);
-    }
+    if (url || status === 'complete') refreshBadge(tab);
   });
 
-  // Only loads and URL changes: title, favicon and audio updates on a loaded
-  // tab fire this too, and chatty tabs would keep waking the worker.
   chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
     if (
       (changeInfo.status !== 'complete' && !changeInfo.url) ||
       tab.status !== 'complete'
-    ) {
-      return;
-    }
+    ) return;
 
     const option = await getOption('contextMenu');
 
     if (option) {
-      if (tab.active) {
-        ContextMenu.update(tab);
-      }
+      if (tab.active) ContextMenu.update(tab);
 
-      const message: TabUpdated = {
-        name: 'TabUpdated',
-      };
-
+      const message: TabUpdated = { name: 'TabUpdated' };
       if (!tab.url?.includes('chrome-extension://')) {
         chrome.tabs.sendMessage(tabId, message);
       }
     }
   });
 
-  // A tab shown for the first time since an update gets Stylebot back, then
-  // its context menu is refreshed, unless another tab was shown meanwhile.
   chrome.tabs.onActivated.addListener(async activeInfo => {
     await restoreTab(activeInfo.tabId);
     const option = await getOption('contextMenu');
 
     if (option) {
-      const tab = await chrome.tabs
-        .get(activeInfo.tabId)
-        .catch(() => undefined);
-
-      if (tab?.active) {
-        ContextMenu.update(tab);
-      }
+      const tab = await chrome.tabs.get(activeInfo.tabId).catch(() => undefined);
+      if (tab?.active) ContextMenu.update(tab);
     }
   });
 
-  // Only messages that get an answer keep their channel open: one left open
-  // rejects the sender's promise once the worker stops (#1211).
   chrome.runtime.onMessage.addListener(
     (
       message: BackgroundPageMessage,
@@ -186,106 +106,40 @@ export const initListeners = (): void => {
       sendResponse: (response: BackgroundPageMessageResponse) => void
     ) => {
       switch (message.name) {
-        case 'GetOption':
-          GetOption(message, sendResponse);
-          return true;
-        case 'SetOption':
-          SetOption(message, sendResponse);
-          return true;
-        case 'GetAllOptions':
-          GetAllOptions(sendResponse);
-          return true;
-
-        case 'OpenOptionsPage':
-          OpenOptionsPage(message);
-          break;
-        case 'OpenDonatePage':
-          OpenDonatePage();
-          break;
-        case 'OpenFeedbackPage':
-          OpenFeedbackPage();
-          break;
-
-        case 'SetStyle':
-          SetStyle(message);
-          break;
-        case 'MoveStyle':
-          MoveStyle(message);
-          break;
-        case 'GetAllStyles':
-          GetAllStyles(sendResponse);
-          return true;
-        case 'SetAllStyles':
-          SetAllStyles(message, sendResponse);
-          return true;
-        case 'GetStylesForPage':
-          GetStylesForPage(sender, sendResponse);
-          return true;
-        case 'EnableStyle':
-          EnableStyle(message);
-          break;
-        case 'DisableStyle':
-          DisableStyle(message);
-          break;
-        case 'SetActiveProfile':
-          SetActiveProfile(message);
-          break;
-        case 'SetStyleOption':
-          SetStyleOption(message);
-          break;
-        case 'CreateProfile':
-          CreateProfile(message, sendResponse);
-          return true;
-        case 'RenameProfile':
-          RenameProfile(message);
-          break;
-        case 'DeleteProfile':
-          DeleteProfile(message);
-          break;
-        case 'DeleteStyle':
-          DeleteStyle(message);
-          break;
-
-        case 'GetImportCss':
-          GetImportCss(message, sendResponse);
-          return true;
-        case 'GetCompiledStyles':
-          GetCompiledStyles(sendResponse);
-          return true;
-        case 'GetGoogleWebFontExists':
-          GetGoogleWebFontExists(message, sendResponse);
-          return true;
-        case 'GetGoogleFontFile':
-          GetGoogleFontFile(message, sendResponse);
-          return true;
-
-        case 'GetRecentColors':
-          GetRecentColors(sendResponse);
-          return true;
-        case 'AddRecentColor':
-          AddRecentColor(message, sendResponse);
-          return true;
-
-        case 'OpenEditorWindow':
-          OpenEditorWindow(message, sender);
-          break;
-        case 'ToggleEditorWindow':
-          ToggleEditorWindow(message, sender);
-          break;
-        case 'CloseEditorWindow':
-          CloseEditorWindow(message, sender);
-          break;
-        case 'GetIsEditorWindowOpen':
-          GetIsEditorWindowOpen(message, sender, sendResponse);
-          return true;
-        case 'GetSupportsEditorWindow':
-          GetSupportsEditorWindow(sendResponse);
-          return true;
+        case 'GetOption': GetOption(message, sendResponse); return true;
+        case 'SetOption': SetOption(message, sendResponse); return true;
+        case 'GetAllOptions': GetAllOptions(sendResponse); return true;
+        case 'OpenOptionsPage': OpenOptionsPage(message); break;
+        case 'OpenDonatePage': OpenDonatePage(); break;
+        case 'OpenFeedbackPage': OpenFeedbackPage(); break;
+        case 'SetStyle': SetStyle(message); break;
+        case 'MoveStyle': MoveStyle(message); break;
+        case 'GetAllStyles': GetAllStyles(sendResponse); return true;
+        case 'SetAllStyles': SetAllStyles(message, sendResponse); return true;
+        case 'GetStylesForPage': GetStylesForPage(sender, sendResponse); return true;
+        case 'EnableStyle': EnableStyle(message); break;
+        case 'DisableStyle': DisableStyle(message); break;
+        case 'SetActiveProfile': SetActiveProfile(message); break;
+        case 'SetStyleOption': SetStyleOption(message); break;
+        case 'CreateProfile': CreateProfile(message, sendResponse); return true;
+        case 'RenameProfile': RenameProfile(message); break;
+        case 'DeleteProfile': DeleteProfile(message); break;
+        case 'DeleteStyle': DeleteStyle(message); break;
+        case 'GetImportCss': GetImportCss(message, sendResponse); return true;
+        case 'GetCompiledStyles': GetCompiledStyles(sendResponse); return true;
+        case 'GetGoogleWebFontExists': GetGoogleWebFontExists(message, sendResponse); return true;
+        case 'GetGoogleFontFile': GetGoogleFontFile(message, sendResponse); return true;
+        case 'GetRecentColors': GetRecentColors(sendResponse); return true;
+        case 'AddRecentColor': AddRecentColor(message, sendResponse); return true;
+        case 'OpenEditorWindow': OpenEditorWindow(message, sender); break;
+        case 'ToggleEditorWindow': ToggleEditorWindow(message, sender); break;
+        case 'CloseEditorWindow': CloseEditorWindow(message, sender); break;
+        case 'GetIsEditorWindowOpen': GetIsEditorWindowOpen(message, sender, sendResponse); return true;
+        case 'GetSupportsEditorWindow': GetSupportsEditorWindow(sendResponse); return true;
         case 'RestoreTab':
           restoreTab(message.tabId).then(() => sendResponse({ ok: true }));
           return true;
       }
-
       return false;
     }
   );
