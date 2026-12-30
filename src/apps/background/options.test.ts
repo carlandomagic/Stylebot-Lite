@@ -243,7 +243,6 @@ describe('pruneRetired', () => {
     store.options = {
       layout: {
         width: 360,
-        height: 500,
         adjustPageLayout: false,
         dockLocation: 'floating',
         floating: { left: 40, top: 60, width: 360, height: 500 },
@@ -255,6 +254,7 @@ describe('pruneRetired', () => {
     expect(store.options).toEqual({
       layout: {
         width: 360,
+        height: 500,
         adjustPageLayout: false,
         dockLocation: 'right',
       },
