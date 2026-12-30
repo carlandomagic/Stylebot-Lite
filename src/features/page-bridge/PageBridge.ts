@@ -23,8 +23,6 @@ export type PageBridgeEvents = {
   // The inspector moved onto an element, before picking it; an empty
   // selector once the pointer leaves the page.
   hover: (selector: string) => void;
-  // The page came within reach or dropped away; always reachable in-page.
-  connection: (connected: boolean) => void;
   // The element last read for computed styles was read mid-:hover, and the
   // pointer has since left it.
   computedStylesChanged: () => void;
