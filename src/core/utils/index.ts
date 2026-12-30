@@ -31,12 +31,7 @@ export { getNotification, setNotification } from './notification';
 export { INSTALL_TIME_KEY, recordInstallTime } from './install-time';
 export {
   getExtensionVersion,
-  getFeedbackUrl,
-  getGoodbyeUrl,
-  getReleaseVersion,
   getReleaseNotificationId,
-  getReleaseUrl,
-  hasReleasePage,
   isMajorUpdate,
 } from './release';
 export { openOptionsPage, openFeedbackPage, openDonatePage } from './open-page';
