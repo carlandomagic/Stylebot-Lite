@@ -46,7 +46,7 @@ export const set = (
   name: keyof StylebotOptions,
   value: StylebotOptions[keyof StylebotOptions]
 ): Promise<void> => {
-  pendingWrite = pendingWrite.then(async () => {
+  pendingWrite = pendingWrite.catch(() => undefined).then(async () => {
     const options = {
       ...(await getAll()),
       [name]: value,
