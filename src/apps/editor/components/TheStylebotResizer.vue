@@ -91,8 +91,8 @@ export default Vue.extend({
 
     panelStyle(): Record<string, string> {
       return {
-        width: \`\${this.width}px\`,
-        height: \`\${this.height}px\`,
+        width: this.width + 'px',
+        height: this.height + 'px',
       };
     },
 
