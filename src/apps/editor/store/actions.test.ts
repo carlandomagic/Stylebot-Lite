@@ -306,7 +306,7 @@ describe('actions', () => {
 
   describe('closeStylebot', () => {
     it('hides the in-page panel and forgets its selection', () => {
-      actions.closeStylebot({ state: mockState, commit: mockCommit });
+      actions.closeStylebot({ commit: mockCommit });
 
       expect(mockCommit).toBeCalledWith('setVisible', false);
       expect(mockCommit).toBeCalledWith('setUndoStack', {
@@ -814,12 +814,10 @@ describe('actions', () => {
     });
 
     it('reads the placeholder properties for the active selector', async () => {
-      const state = { ...mockState, activeSelector: 'h1' };
       mockBridge.getComputedStyles.mockResolvedValue({ 'font-size': '16px' });
 
       await actions.refreshComputedStyles({
         commit: mockCommit,
-        state,
         getters: { inspectedSelector: 'h1' },
       });
 
