@@ -339,11 +339,9 @@ export default {
    */
   async refreshComputedStyles({
     commit,
-    state,
     getters,
   }: {
     commit: Commit;
-    state: State;
     getters: { inspectedSelector: string };
   }): Promise<void> {
     const request = ++computedStylesRequest;
@@ -419,11 +417,9 @@ export default {
    */
   async refreshAppliedDeclarations({
     commit,
-    state,
     getters,
   }: {
     commit: Commit;
-    state: State;
     getters: { inspectedSelector: string };
   }): Promise<void> {
     const request = ++appliedDeclarationsRequest;
@@ -450,11 +446,9 @@ export default {
    */
   async refreshPageDeclarations({
     commit,
-    state,
     getters,
   }: {
     commit: Commit;
-    state: State;
     getters: { inspectedSelector: string };
   }): Promise<void> {
     const request = ++pageDeclarationsRequest;
