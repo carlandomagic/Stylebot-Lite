@@ -208,11 +208,7 @@ class MonacEditorIframe {
     });
   }
 
-  handlePlainTextCssUpdate(
-    css: string,
-    selector?: string,
-    focus = true
-  ): void {
+  handlePlainTextCssUpdate(css: string, selector?: string, focus = true): void {
     const editor = this.plainTextEditor;
     if (!editor) {
       return;
