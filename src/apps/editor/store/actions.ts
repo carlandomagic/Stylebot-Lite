@@ -170,9 +170,11 @@ export default {
   },
 
   escape({
+    state,
     commit,
     dispatch,
   }: {
+    state: State;
     commit: Commit;
     dispatch: Dispatch;
   }): void {
