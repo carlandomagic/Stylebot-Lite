@@ -29,11 +29,7 @@ export type RatingPromptState = {
  * days that the user has seen Stylebot work for them.
  */
 export const isEligibleForRatingPrompt = (
-  {
-    installTime,
-    savedStyles,
-    dismissed,
-  }: RatingPromptState,
+  { installTime, savedStyles, dismissed }: RatingPromptState,
   now = Date.now()
 ): boolean =>
   !dismissed &&
