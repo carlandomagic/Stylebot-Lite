@@ -804,7 +804,6 @@ describe('actions', () => {
     it('reads the element under the inspector while picking', async () => {
       await actions.refreshComputedStyles({
         commit: mockCommit,
-        state: { ...mockState, activeSelector: 'h1' },
         getters: { inspectedSelector: 'p.note' },
       });
 
@@ -836,7 +835,6 @@ describe('actions', () => {
     it('clears them without asking the page when nothing is selected', async () => {
       await actions.refreshComputedStyles({
         commit: mockCommit,
-        state: mockState,
         getters: { inspectedSelector: '' },
       });
 
