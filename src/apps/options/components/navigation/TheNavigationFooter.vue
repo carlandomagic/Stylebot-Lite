@@ -4,11 +4,15 @@
       <a
         target="_blank"
         href="https://github.com/carlandomagic/Stylebot-Lite"
-      >{{ t('github') }}</a>
+      >
+        {{ t('github') }}
+      </a>
       <a
         target="_blank"
         href="https://github.com/carlandomagic/Stylebot-Lite/issues"
-      >{{ t('send_feedback') }}</a>
+      >
+        {{ t('send_feedback') }}
+      </a>
     </div>
     <span class="version">v{{ version }}</span>
   </div>
