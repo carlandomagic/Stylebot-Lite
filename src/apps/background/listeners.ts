@@ -1,6 +1,5 @@
 import { refreshAllBadges, refreshBadge } from './badge';
 import { ContextMenu, handleContextMenuClick } from './contextmenu';
-import * as editorWindow from './editor-window';
 import { restoreOpenTabs, restoreTab } from './restore-tabs';
 
 import {
@@ -29,11 +28,6 @@ import {
   GetGoogleFontFile,
   GetRecentColors,
   AddRecentColor,
-  OpenEditorWindow,
-  ToggleEditorWindow,
-  CloseEditorWindow,
-  GetIsEditorWindowOpen,
-  GetSupportsEditorWindow,
 } from './messages';
 
 import { get as getOption, pruneRetired } from './options';
@@ -98,15 +92,6 @@ export const initListeners = (): void => {
   });
 
   // When an existing tab is updated, refresh the context-menu.
-  // A closed tab takes its editor window with it; a closed window is forgotten.
-  chrome.tabs.onRemoved.addListener(tabId => {
-    editorWindow.close(tabId);
-  });
-
-  chrome.windows.onRemoved.addListener(windowId => {
-    editorWindow.forgetWindow(windowId);
-  });
-
   // Navigating clears a tab's badge, sometimes after the new url is reported,
   // so it's set again when the page finishes loading.
   chrome.tabs.onUpdated.addListener((_tabId, { status, url }, tab) => {
@@ -248,21 +233,6 @@ export const initListeners = (): void => {
           AddRecentColor(message, sendResponse);
           return true;
 
-        case 'OpenEditorWindow':
-          OpenEditorWindow(message, sender);
-          break;
-        case 'ToggleEditorWindow':
-          ToggleEditorWindow(message, sender);
-          break;
-        case 'CloseEditorWindow':
-          CloseEditorWindow(message, sender);
-          break;
-        case 'GetIsEditorWindowOpen':
-          GetIsEditorWindowOpen(message, sender, sendResponse);
-          return true;
-        case 'GetSupportsEditorWindow':
-          GetSupportsEditorWindow(sendResponse);
-          return true;
         case 'RestoreTab':
           restoreTab(message.tabId).then(() => sendResponse({ ok: true }));
           return true;
