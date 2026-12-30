@@ -110,13 +110,7 @@ export default {
   },
 
   initializeDefaultStyle(
-    {
-      commit,
-      state,
-    }: {
-      commit: Commit;
-      state: State;
-    },
+    { commit, state }: { commit: Commit; state: State },
     defaultStyle: Style
   ): void {
     const { url, enabled, css } = defaultStyle;
@@ -203,10 +197,7 @@ export default {
   },
 
   setDockLocation(
-    {
-      state,
-      dispatch,
-    }: { state: State; dispatch: Dispatch },
+    { state, dispatch }: { state: State; dispatch: Dispatch },
     dockLocation: StylebotDockLocation
   ): void {
     dispatch('setLayout', { ...state.options.layout, dockLocation });
