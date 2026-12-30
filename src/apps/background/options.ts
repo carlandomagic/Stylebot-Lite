@@ -7,19 +7,21 @@ import { defaultOptions } from '@stylebot/settings';
 export const getAll = async (): Promise<StylebotOptions> => {
   const items = await chrome.storage.local.get('options');
   const options: StylebotOptions = { ...defaultOptions, ...items['options'] };
-  // Stylebot Lite keeps the editor in-page. Older settings may still
-  // contain window or side-panel positions, so normalize those while
-  // preserving the supported floating layout and its saved bounds.
+  // Older settings may still contain a separate-window position. Strip it
+  // while normalizing any retired dock location to the in-page right dock.
   const dockLocation =
     options.layout.dockLocation === 'left'
       ? 'left'
       : options.layout.dockLocation === 'floating'
         ? 'floating'
         : 'right';
+  const layout = Object.fromEntries(
+    Object.entries(options.layout).filter(([key]) => key !== 'window')
+  ) as StylebotOptions['layout'];
 
   return {
     ...options,
-    layout: { ...options.layout, dockLocation },
+    layout: { ...layout, dockLocation },
   };
 };
 
