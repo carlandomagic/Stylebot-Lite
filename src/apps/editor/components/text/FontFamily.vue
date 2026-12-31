@@ -125,7 +125,7 @@ export default Vue.extend({
     updateSuggestions(
       value: string,
       show: () => void,
-      hide: () => void
+      hide: () => void,
     ): void {
       if (value.trim()) {
         hide();
