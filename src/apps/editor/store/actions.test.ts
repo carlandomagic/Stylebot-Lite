@@ -64,7 +64,7 @@ describe('actions', () => {
           state.options = value as typeof state.options;
         }
       };
-      const layout = { ...state.options.layout, width: 440, height: 520 };
+      const layout = { ...state.options.layout, width: 440, height: 520, top: 48 };
 
       jest.spyOn(chromeUtils, 'setOption').mockResolvedValue({ ok: true });
 
@@ -85,7 +85,7 @@ describe('actions', () => {
           state.options = value as typeof state.options;
         }
       };
-      const layout = { ...previousLayout, width: 440, height: 520 };
+      const layout = { ...previousLayout, width: 440, height: 520, top: 48 };
 
       jest.spyOn(chromeUtils, 'setOption').mockResolvedValue({ ok: false });
 
