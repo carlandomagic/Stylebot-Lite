@@ -90,10 +90,7 @@ export default Vue.extend({
     minWidth(): number {
       const minimum = this.viewport.width <= 600 ? 240 : MIN_WIDTH;
 
-      return Math.min(
-        minimum,
-        Math.max(1, this.viewport.width - MARGIN * 2)
-      );
+      return Math.min(minimum, Math.max(1, this.viewport.width - MARGIN * 2));
     },
 
     maxWidth(): number {
@@ -204,10 +201,7 @@ export default Vue.extend({
       const reserve =
         this.layout.adjustPageLayout && this.visible && !this.capturing;
 
-      reservePageSpace(
-        reserve ? this.placement : null,
-        this.width + MARGIN
-      );
+      reservePageSpace(reserve ? this.placement : null, this.width + MARGIN);
     },
   },
 });

@@ -44,10 +44,7 @@ test('corner resize persists on both docked sides', async ({
   expect(resized.height).toBeLessThan(before.height - 20);
   expect(resized.y).toBeGreaterThan(before.y + 20);
   expect(resized.x).toBeCloseTo(before.x, 0);
-  expect(resized.y + resized.height).toBeCloseTo(
-    before.y + before.height,
-    0
-  );
+  expect(resized.y + resized.height).toBeCloseTo(before.y + before.height, 0);
 
   await page.keyboard.press('c');
   await expect(panel).toBeVisible();

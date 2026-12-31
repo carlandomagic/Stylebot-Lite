@@ -196,10 +196,7 @@ export default Vue.extend({
         const delta = event.key === 'ArrowDown' ? step : -step;
         const height = Math.min(
           this.maxHeight,
-          Math.max(
-            this.minHeight,
-            next.height + (isTop ? -delta : delta)
-          )
+          Math.max(this.minHeight, next.height + (isTop ? -delta : delta))
         );
 
         if (isTop) {
