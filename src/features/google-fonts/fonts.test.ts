@@ -1,5 +1,3 @@
-import { resolveGoogleFont } from './fonts';
-
 global.chrome = {
   // @ts-expect-error: only getURL is needed here.
   runtime: {
