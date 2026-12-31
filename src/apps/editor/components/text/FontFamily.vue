@@ -6,7 +6,7 @@
       :retain-focus="true"
       :trigger-field="getInputElement"
     >
-      <template #trigger="{ show, hide }">
+      <template #trigger="{ show, hide, open }">
         <s-text-input
           v-model="draft"
           class="font-family-input"
@@ -77,8 +77,12 @@ export default Vue.extend({
     STextInput,
   },
 
-  data(): { draft: string; commonFamilies: Array<string> } {
-    return { draft: '', commonFamilies };
+  data(): {
+    draft: string;
+    commonFamilies: Array<string>;
+    wasFocusedBeforePress: boolean;
+  } {
+    return { draft: '', commonFamilies, wasFocusedBeforePress: false };
   },
 
   computed: {
@@ -117,10 +121,24 @@ export default Vue.extend({
       return this.$el.querySelector('input');
     },
 
-    showIfEmpty(show: () => void): void {
-      if (!this.draft.trim()) {
+    recordFocus(event: MouseEvent): void {
+      this.wasFocusedBeforePress = document.activeElement === event.currentTarget;
+    },
+
+    toggleIfEmpty(
+      open: boolean,
+      show: () => void,
+      hide: () => void
+    ): void {
+      if (this.draft.trim()) {
+        hide();
+      } else if (this.wasFocusedBeforePress && open) {
+        hide();
+      } else {
         show();
       }
+
+      this.wasFocusedBeforePress = false;
     },
 
     updateSuggestions(value: string, show: () => void, hide: () => void): void {
