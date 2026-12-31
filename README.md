@@ -20,22 +20,22 @@ Stylebot Lite stores styles and settings locally. It does not require an account
 
 The editor window scales correctly when the extension access drawer is opened.
 
-![Extension access drawer](Screenshot_20261231-133822_Edge%20Canary.png)
+<a href="Screenshot_20261231-133822_Edge%20Canary.png"><img src="Screenshot_20261231-133822_Edge%20Canary.png" alt="Extension access drawer" width="320"></a>
 
 ### Slimmer, resizable docked editor
 
 A more compact docked editor with adjustable width.
 
-![Slimmer, resizable docked editor](Screenshot_20261231-133926_Edge%20Canary.png)
+<a href="Screenshot_20261231-133926_Edge%20Canary.png"><img src="Screenshot_20261231-133926_Edge%20Canary.png" alt="Slimmer, resizable docked editor" width="320"></a>
 
 ### Simplified font menu
 
 An editable font-family field with quick suggestions for common CSS font families.
 
-![Simplified font menu](Screenshot_20261231-134007_Edge%20Canary.png)
+<a href="Screenshot_20261231-134007_Edge%20Canary.png"><img src="Screenshot_20261231-134007_Edge%20Canary.png" alt="Simplified font menu" width="320"></a>
 
 ### Improved option readability
 
 Clearer typography and layout make the editor's controls and options easier to read.
 
-![Improved option readability](Screenshot_20261230-171313_Edge%20Canary.png)
+<a href="Screenshot_20261230-171313_Edge%20Canary.png"><img src="Screenshot_20261230-171313_Edge%20Canary.png" alt="Improved option readability" width="320"></a>
