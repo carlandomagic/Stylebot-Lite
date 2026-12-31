@@ -77,10 +77,11 @@ export default Vue.extend({
       if (isTop) {
         // Keep the opposite bottom corner fixed, stopping at viewport bounds.
         top = Math.min(
-          Math.max(MARGIN, startBottom - this.maxHeight),
-          drag.start.top + dy
-        ),
-        startBottom - this.minHeight
+          Math.max(
+            Math.max(MARGIN, startBottom - this.maxHeight),
+            drag.start.top + dy
+          ),
+          startBottom - this.minHeight
         );
         height = startBottom - top;
       } else {
