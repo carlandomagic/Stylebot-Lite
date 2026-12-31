@@ -170,7 +170,7 @@ describe('getAll', () => {
     store = {
       options: {
         layout: {
-          width: 420,
+          width: 360,
           adjustPageLayout: true,
           dockLocation: 'floating',
           floating: { left: 30, top: 40, width: 420, height: 520 },
@@ -245,7 +245,7 @@ describe('pruneRetired', () => {
         width: 360,
         adjustPageLayout: false,
         dockLocation: 'floating',
-        floating: { left: 40, top: 60, width: 360, height: 500 },
+        floating: { left: 40, top: 60, width: 420, height: 500 },
       },
     };
 
@@ -253,7 +253,7 @@ describe('pruneRetired', () => {
 
     expect(store.options).toEqual({
       layout: {
-        width: 360,
+        width: 420,
         height: 500,
         adjustPageLayout: false,
         dockLocation: 'right',
