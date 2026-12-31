@@ -68,7 +68,9 @@ describe('actions', () => {
 
       jest.spyOn(chromeUtils, 'setOption').mockResolvedValue({ ok: true });
 
-      await expect(actions.setLayout({ state, commit }, layout)).resolves.toBe(true);
+      await expect(
+        actions.setLayout({ state, commit }, layout)
+      ).resolves.toBe(true);
 
       expect(chromeUtils.setOption).toHaveBeenCalledWith('layout', layout);
       expect(state.options.layout).toEqual(layout);
@@ -87,7 +89,9 @@ describe('actions', () => {
 
       jest.spyOn(chromeUtils, 'setOption').mockResolvedValue({ ok: false });
 
-      await expect(actions.setLayout({ state, commit }, layout)).resolves.toBe(false);
+      await expect(
+        actions.setLayout({ state, commit }, layout)
+      ).resolves.toBe(false);
 
       expect(state.options.layout).toBe(previousLayout);
     });
