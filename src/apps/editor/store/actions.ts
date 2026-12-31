@@ -561,7 +561,7 @@ export default {
 
   /**
    * Applies a font-family value, then imports its first family if Google
-   * serves it. Only explicit picks are remembered as recents.
+   * serves it.
    */
   async applyFontFamily(
     { state, dispatch }: { state: State; dispatch: Dispatch },
@@ -571,10 +571,6 @@ export default {
     const family = getPrimaryFontFamily(value);
 
     dispatch('applyDeclaration', { property: 'font-family', value });
-
-    if (family && remember) {
-      dispatch('rememberFont', family);
-    }
 
     const googleFont = family ? await resolveGoogleFont(family) : null;
 
@@ -609,8 +605,6 @@ export default {
       mirror = [],
     }: { property: string; value: string; mirror?: Array<string> }
   ): void {
-    ++previewRequest;
-
     if (!state.activeSelector) {
       return;
     }
