@@ -123,7 +123,7 @@ export default Vue.extend({
         )
       );
 
-      // Vertical movement moves the grabbed corner; its opposite corner stays fixed.
+      // Vertical movement moves the grabbed corner; the opposite stays fixed.
       const isTop = drag.corner.startsWith('top-');
       const startBottom = drag.start.top + drag.start.height;
       let height: number;
