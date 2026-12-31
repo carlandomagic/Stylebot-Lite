@@ -70,14 +70,29 @@ export default Vue.extend({
         Math.round(drag.start.width + (this.side === 'left' ? dx : -dx))));
       // Vertical movement moves the grabbed corner; its opposite corner stays fixed.
       const isTop = drag.corner.startsWith('top-');
-      const height = Math.min(this.maxHeight, Math.max(this.minHeight,
-        Math.round(drag.start.height + (isTop ? -dy : dy))));
-      const top = isTop ? drag.start.top + drag.start.height - height : drag.start.top;
-      this.latest = {
-        width,
-        height,
-        top: Math.min(Math.max(MARGIN, top), Math.max(MARGIN, window.innerHeight - height - MARGIN)),
-      };
+      const startBottom = drag.start.top + drag.start.height;
+      let height: number;
+      let top: number;
+
+      if (isTop) {
+        // Keep the opposite bottom corner fixed, stopping at viewport bounds.
+        top = Math.min(
+          Math.max(MARGIN, drag.start.top + dy),
+          startBottom - this.minHeight,
+          startBottom - this.maxHeight
+        );
+        height = startBottom - top;
+      } else {
+        // Keep the opposite top corner fixed, stopping at viewport bounds.
+        top = drag.start.top;
+        const bottom = Math.min(
+          Math.max(top + this.minHeight, startBottom + dy),
+          window.innerHeight - MARGIN,
+          top + this.maxHeight
+        );
+        height = bottom - top;
+      }
+      this.latest = { width, height, top };
       this.$emit('preview', this.latest);
     },
     onUp(): void {
