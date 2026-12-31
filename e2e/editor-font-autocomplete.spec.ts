@@ -142,5 +142,8 @@ test('an existing font stack can be edited directly', async ({
 
   await expect(font).toHaveValue('"Playfair Display", Georgia, serif');
   await enterFont(font, 'Lora, Georgia, serif');
-  await expect(page.locator('h1')).toHaveCSS('font-family', 'Lora, Georgia, serif');
+  await expect(page.locator('h1')).toHaveCSS(
+    'font-family',
+    'Lora, Georgia, serif'
+  );
 });
