@@ -17,7 +17,12 @@ const PAGE_HTML = `
   </html>
 `;
 
-const GOOGLE_FONTS = ['Playfair Display', 'Lora', 'Merriweather', 'Zen Kurenaido'];
+const GOOGLE_FONTS = [
+  'Playfair Display',
+  'Lora',
+  'Merriweather',
+  'Zen Kurenaido',
+];
 
 const requestedFamily = (url: string): string =>
   decodeURIComponent(
@@ -71,8 +76,12 @@ test('entering a Google Font applies it and imports its font face', async ({
   await enterFont(font, 'Playfair Display');
 
   await expect(page.locator('h1')).toHaveCSS('font-family', /Playfair Display/);
-  await expect.poll(() => savedStylesheet(page).textContent()).toContain('@font-face');
-  await expect.poll(() => savedStylesheet(page).textContent()).toContain('Playfair');
+  await expect
+    .poll(() => savedStylesheet(page).textContent())
+    .toContain('@font-face');
+  await expect
+    .poll(() => savedStylesheet(page).textContent())
+    .toContain('Playfair');
 });
 
 test('a font outside Google Fonts is applied as typed without an import', async ({
@@ -84,7 +93,9 @@ test('a font outside Google Fonts is applied as typed without an import', async 
   await enterFont(font, 'Nonexistent Font');
 
   await expect(page.locator('h1')).toHaveCSS('font-family', /Nonexistent Font/);
-  await expect.poll(() => savedStylesheet(page).textContent()).not.toContain('@font-face');
+  await expect
+    .poll(() => savedStylesheet(page).textContent())
+    .not.toContain('@font-face');
 });
 
 test('a font typed in another case is imported under its Google Fonts name', async ({
@@ -96,7 +107,9 @@ test('a font typed in another case is imported under its Google Fonts name', asy
   await enterFont(font, 'lora');
 
   await expect(page.locator('h1')).toHaveCSS('font-family', /lora/);
-  await expect.poll(() => savedStylesheet(page).textContent()).toContain('@font-face');
+  await expect
+    .poll(() => savedStylesheet(page).textContent())
+    .toContain('@font-face');
 });
 
 test('a comma-separated font stack is applied intact', async ({
@@ -107,7 +120,10 @@ test('a comma-separated font stack is applied intact', async ({
 
   await enterFont(font, 'Lora, Georgia, serif');
 
-  await expect(page.locator('h1')).toHaveCSS('font-family', 'Lora, Georgia, serif');
+  await expect(page.locator('h1')).toHaveCSS(
+    'font-family',
+    'Lora, Georgia, serif'
+  );
 });
 
 test('an existing font stack can be edited directly', async ({
