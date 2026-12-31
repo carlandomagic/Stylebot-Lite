@@ -31,7 +31,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-import { defaultOptions } from '@stylebot/settings';
 import type { StylebotLayout } from '@stylebot/types';
 
 import PanelCornerHandles from './panel/PanelCornerHandles.vue';
@@ -82,10 +81,6 @@ export default Vue.extend({
         height: this.height + 'px',
         top: this.top + 'px',
       };
-    },
-
-    defaultWidth(): number {
-      return defaultOptions.layout.width;
     },
 
     defaultHeight(): number {
