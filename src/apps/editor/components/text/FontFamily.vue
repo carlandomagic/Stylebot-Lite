@@ -2,6 +2,7 @@
   <property-row :label="t('font_family')" property="font-family">
     <s-anchored-menu
       class="font-family-menu"
+      align="start"
       :retain-focus="true"
       :trigger-field="getInputElement"
     >
