@@ -218,10 +218,7 @@ export default Vue.extend({
       const reserve =
         this.layout.adjustPageLayout && this.visible && !this.capturing;
 
-      reservePageSpace(
-        reserve ? this.placement : null,
-        this.width + MARGIN
-      );
+      reservePageSpace(reserve ? this.placement : null, this.width + MARGIN);
     },
   },
 });
