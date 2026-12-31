@@ -506,18 +506,18 @@ describe('actions', () => {
     beforeEach(() => {
       jest
         .spyOn(googleFonts, 'resolveGoogleFont')
-        .mockImplementation(async family =>
+        .mockImplementation(async (family: string) =>
           family.toLowerCase() === 'inter' ? 'Inter' : null
         );
       jest
         .spyOn(stylebotCss, 'getPrimaryFontFamily')
-        .mockImplementation(value => value.split(',')[0].trim());
+        .mockImplementation((value: string) => value.split(',')[0].trim());
       jest
         .spyOn(stylebotCss, 'cleanGoogleWebFonts')
-        .mockImplementation(css => css);
+        .mockImplementation((css: string) => css);
       jest
         .spyOn(stylebotCss, 'addGoogleWebFontImport')
-        .mockImplementation((family, css) => `@import ${family};\n${css}`);
+        .mockImplementation((family: string, css: string) => `@import ${family};\n${css}`);
     });
 
     it('applies the declaration and imports a Google font', async () => {
