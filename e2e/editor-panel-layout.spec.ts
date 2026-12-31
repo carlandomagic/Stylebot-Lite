@@ -3,7 +3,7 @@ import { openEditor } from './helpers';
 
 const PAGE_HTML = '<!doctype html><html><body><h1>Test page</h1></body></html>';
 
-test('docked width, height, and side persist across mode changes and reopening', async ({
+test('docked panel geometry persists after reopening', async ({
   context,
   extension,
   openPopup,
