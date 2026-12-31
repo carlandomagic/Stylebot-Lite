@@ -16,11 +16,11 @@ Stylebot Lite stores styles and settings locally. It does not require an account
 
 ## Screenshots
 
-### Simplified font menu
+### Extension access drawer
 
-An editable font-family field with quick suggestions for common CSS font families.
+The editor window scales correctly when the extension access drawer is opened.
 
-![Simplified font menu](Screenshot_20261231-133822_Edge%20Canary.png)
+![Extension access drawer](Screenshot_20261231-133822_Edge%20Canary.png)
 
 ### Slimmer, resizable docked editor
 
@@ -28,11 +28,11 @@ A more compact docked editor with adjustable width.
 
 ![Slimmer, resizable docked editor](Screenshot_20261231-133926_Edge%20Canary.png)
 
-### Extension access drawer
+### Simplified font menu
 
-The editor window scales correctly when the extension access drawer is opened.
+An editable font-family field with quick suggestions for common CSS font families.
 
-![Extension access drawer](Screenshot_20261231-134007_Edge%20Canary.png)
+![Simplified font menu](Screenshot_20261231-134007_Edge%20Canary.png)
 
 ### Improved option readability
 
