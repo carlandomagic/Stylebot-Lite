@@ -139,10 +139,14 @@ export default Vue.extend({
       }
     },
 
-    selectFamily(family: string, close: () => void): void {
+    selectFamily(
+      family: string,
+      close: (options?: { skipRestoreFocus?: boolean }) => void
+    ): void {
       this.draft = family;
       this.apply(family);
-      close();
+      // Restoring focus to the input fires its focus handler and reopens the menu.
+      close({ skipRestoreFocus: true });
     },
   },
 });
