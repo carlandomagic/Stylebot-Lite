@@ -22,7 +22,7 @@ const GOOGLE_FONTS = ['Playfair Display', 'Lora', 'Merriweather', 'Zen Kurenaido
 const requestedFamily = (url: string): string =>
   decodeURIComponent(
     new URL(url).searchParams.get('family')?.split(':')[0] ?? ''
-  ).replace(/\\+/g, ' ');
+  ).replace(/\+/g, ' ');
 
 const fontFaceFor = (family: string): string => `
   @font-face {
