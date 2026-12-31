@@ -25,7 +25,9 @@ The workflow builds the extension, uses Chromium's packager and the saved PEM ke
 
 - `stylebot-lite.crx` — signed extension package.
 - `update.xml` — Chromium update manifest.
-The packaging script also generates `mdm-string.txt` and `extension-id.txt` in its local output directory for reference; these are not uploaded to the release.
+
+The packaging script also generates `mdm-string.txt` and `extension-id.txt` in
+its local output directory for reference; these are not uploaded to the release.
 
 Pushing a `v*` tag also runs the packaging workflow and creates or updates a draft release. Neither route publishes the release automatically.
 
