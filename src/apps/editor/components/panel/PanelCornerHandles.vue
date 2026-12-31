@@ -1,19 +1,21 @@
 <template>
-  <div
-    v-for="corner in corners"
-    :key="corner"
-    class="corner-handle"
-    :class="corner"
-    role="separator"
-    tabindex="0"
-    aria-label="Resize the panel"
-    @pointerdown.stop="onDown($event, corner)"
-    @pointermove.stop="onMove"
-    @pointerup.stop="onUp"
-    @pointercancel.stop="onUp"
-    @lostpointercapture.stop="onUp"
-    @keydown="onKey($event, corner)"
-  ></div>
+  <div class="corner-handles">
+    <div
+      v-for="corner in corners"
+      :key="corner"
+      class="corner-handle"
+      :class="corner"
+      role="separator"
+      tabindex="0"
+      aria-label="Resize the panel"
+      @pointerdown.stop="onDown($event, corner)"
+      @pointermove.stop="onMove"
+      @pointerup.stop="onUp"
+      @pointercancel.stop="onUp"
+      @lostpointercapture.stop="onUp"
+      @keydown="onKey($event, corner)"
+    ></div>
+  </div>
 </template>
 
 <script lang="ts">
@@ -59,7 +61,7 @@ export default Vue.extend({
   },
 
   computed: {
-    corners(): Corner[] {
+    corners(): Array<Corner> {
       return this.side === 'left'
         ? ['top-right', 'bottom-right']
         : ['top-left', 'bottom-left'];
@@ -93,7 +95,7 @@ export default Vue.extend({
     onMove(event: PointerEvent): void {
       const drag = this.drag;
 
-      if (!drag || drag.id !== event.pointerId) {
+      if (drag?.id !== event.pointerId) {
         return;
       }
 
