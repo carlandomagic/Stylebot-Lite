@@ -3,11 +3,9 @@ import { openEditor } from './helpers';
 
 const PAGE_HTML = '<!doctype html><html><body><h1>Test page</h1></body></html>';
 
-test('docked corner resizing follows both pointer axes and persists geometry', async ({
-  context,
-  extension,
-  openPopup,
-}) => {
+test(
+  'docked corner resizing follows both pointer axes and persists geometry',
+  async ({ context, extension, openPopup }) => {
   await context.route('http://localhost/**', route =>
     route.fulfill({ contentType: 'text/html', body: PAGE_HTML })
   );
@@ -110,4 +108,5 @@ test('docked corner resizing follows both pointer axes and persists geometry', a
     rightBefore.y + rightBefore.height,
     0
   );
-});
+  }
+);
