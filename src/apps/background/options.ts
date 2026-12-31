@@ -13,7 +13,7 @@ export const getAll = async (): Promise<StylebotOptions> => {
     options.layout.dockLocation === 'left' ? 'left' : 'right';
   const legacyFloating = (
     options.layout as StylebotOptions['layout'] & {
-      floating?: { height?: number };
+      floating?: { width?: number; height?: number };
     }
   ).floating;
   const layout = Object.fromEntries(
@@ -21,6 +21,10 @@ export const getAll = async (): Promise<StylebotOptions> => {
       ([key]) => key !== 'window' && key !== 'floating'
     )
   ) as StylebotOptions['layout'];
+  const legacyWidth =
+    typeof legacyFloating?.width === 'number'
+      ? legacyFloating.width
+      : undefined;
   const legacyHeight =
     typeof legacyFloating?.height === 'number'
       ? legacyFloating.height
@@ -30,6 +34,7 @@ export const getAll = async (): Promise<StylebotOptions> => {
     ...options,
     layout: {
       ...layout,
+      ...(legacyWidth !== undefined ? { width: legacyWidth } : {}),
       ...(layout.height === undefined && legacyHeight !== undefined
         ? { height: legacyHeight }
         : {}),
@@ -95,13 +100,16 @@ export const pruneRetired = (): Promise<void> => {
 
       if (layout) {
         const floating = layout.floating as
-          | { height?: unknown }
+          | { width?: unknown; height?: unknown }
           | undefined;
         const normalized = Object.fromEntries(
           Object.entries(layout).filter(
             ([name]) => name !== 'window' && name !== 'floating'
           )
         );
+        if (typeof floating?.width === 'number') {
+          normalized.width = floating.width;
+        }
         if (
           typeof normalized.height !== 'number' &&
           typeof floating?.height === 'number'
