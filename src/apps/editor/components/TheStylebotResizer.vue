@@ -165,7 +165,10 @@ export default Vue.extend({
     },
 
     clampWidth(value: number): number {
-      return Math.min(Math.max(Math.round(value), this.minWidth), this.maxWidth);
+      return Math.min(
+        Math.max(Math.round(value), this.minWidth),
+        this.maxWidth
+      );
     },
 
     clampHeight(value: number): number {
