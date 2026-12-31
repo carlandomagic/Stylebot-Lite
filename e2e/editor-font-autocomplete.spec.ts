@@ -181,7 +181,6 @@ test('font suggestions align with the input and close on typing or selection', a
   await expect(page.locator('h1')).toHaveCSS('font-family', /sans-serif/);
 });
 
-
 test('header close and more actions are white, larger, and do not overlap', async ({
   context,
   openPopup,
