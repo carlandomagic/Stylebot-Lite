@@ -164,5 +164,10 @@ export default Vue.extend({
 .font-family-input {
   min-width: 0;
   width: 100%;
+
+  ::v-deep .text-input {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
 }
 </style>
