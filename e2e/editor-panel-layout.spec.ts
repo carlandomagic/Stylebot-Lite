@@ -5,6 +5,7 @@ const PAGE_HTML = '<!doctype html><html><body><h1>Test page</h1></body></html>';
 
 test('docked width, height, and side persist across mode changes and reopening', async ({
   context,
+  extension,
   openPopup,
 }) => {
   await context.route('http://localhost/**', route =>
@@ -63,6 +64,18 @@ test('docked width, height, and side persist across mode changes and reopening',
   await expect(panel).toBeVisible();
 
   const beforeReload = (await panel.boundingBox())!;
+  await expect
+    .poll(async () =>
+      extension.evaluate(async () => {
+        const { options } = await chrome.storage.local.get('options');
+        return options.layout;
+      })
+    )
+    .toMatchObject({
+      dockLocation: 'left',
+      width: Math.round(resized.width),
+      height: Math.round(resized.height),
+    });
   await page.reload();
 
   editorRoot = await openEditor(page, openPopup);
