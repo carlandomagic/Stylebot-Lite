@@ -565,7 +565,7 @@ export default {
    */
   async applyFontFamily(
     { state, dispatch }: { state: State; dispatch: Dispatch },
-    { value, remember = false }: { value: string; remember?: boolean }
+    { value }: { value: string }
   ): Promise<void> {
     const request = ++fontRequest;
     const family = getPrimaryFontFamily(value);
