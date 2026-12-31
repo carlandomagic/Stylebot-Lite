@@ -15,6 +15,7 @@
           autocapitalize="off"
           spellcheck="false"
           @focus="showIfEmpty(show)"
+          @click="showIfEmpty(show)"
           @input="hideIfTyped(hide)"
           @change="apply"
           @keyup.enter.native="apply(draft)"
