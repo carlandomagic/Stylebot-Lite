@@ -38,4 +38,4 @@ An editable font-family field with quick suggestions for common CSS font familie
 
 Clearer typography and layout make the editor's controls and options easier to read.
 
-<a href="Screenshot_20261230-171313_Edge%20Canary.png"><img src="Screenshot_20261230-171313_Edge%20Canary.png" alt="Improved option readability" width="320"></a>
+<a href="Screenshot_20261231-141935_Edge%20Canary.png"><img src="Screenshot_20261231-141935_Edge%20Canary.png" alt="Improved option readability" width="320"></a>
