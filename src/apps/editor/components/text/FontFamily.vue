@@ -5,7 +5,7 @@
       :retain-focus="true"
       :trigger-field="getInputElement"
     >
-      <template v-slot:trigger="{ show, hide }">
+      <template #trigger="{ show, hide }">
         <s-text-input
           v-model="draft"
           class="font-family-input"
@@ -22,7 +22,7 @@
         />
       </template>
 
-      <template v-slot="{ close }">
+      <template #default="{ close }">
         <s-menu size="small" dense :min-width="0" :max-height="240">
           <s-menu-item
             v-for="family in commonFamilies"
@@ -76,7 +76,7 @@ export default Vue.extend({
     STextInput,
   },
 
-  data(): { draft: string; commonFamilies: string[] } {
+  data(): { draft: string; commonFamilies: Array<string> } {
     return { draft: '', commonFamilies };
   },
 
