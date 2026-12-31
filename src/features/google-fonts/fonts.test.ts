@@ -34,7 +34,6 @@ describe('resolveGoogleFont', () => {
     expect(googleWebFontExists).toHaveBeenCalledWith('Some Local');
   });
 
-
   it('falls back to Google lookup when the bundled data is malformed', async () => {
     fetchMock.mockResponseOnce(JSON.stringify({ fonts: ['Roboto'] }));
 
