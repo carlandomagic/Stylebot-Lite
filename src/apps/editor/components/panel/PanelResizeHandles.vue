@@ -119,7 +119,10 @@ export default Vue.extend({
         'change',
         Math.min(
           this.max,
-          Math.max(this.min, this.height + (grows ? KEYBOARD_STEP : -KEYBOARD_STEP))
+          Math.max(
+            this.min,
+            this.height + (grows ? KEYBOARD_STEP : -KEYBOARD_STEP)
+          )
         )
       );
     },
