@@ -34,6 +34,16 @@ describe('resolveGoogleFont', () => {
     expect(googleWebFontExists).toHaveBeenCalledWith('Some Local');
   });
 
+
+  it('falls back to Google lookup when the bundled data is malformed', async () => {
+    fetchMock.mockResponseOnce(JSON.stringify({ fonts: ['Roboto'] }));
+
+    const { resolveGoogleFont: resolve } = await import('./fonts');
+
+    expect(await resolve('Zen')).toBe('Zen');
+    expect(googleWebFontExists).toHaveBeenCalledWith('Zen');
+  });
+
   it('still checks Google when the bundled list cannot be loaded', async () => {
     fetchMock.mockRejectOnce(new Error('offline'));
 
