@@ -13,7 +13,7 @@ export const getAll = async (): Promise<StylebotOptions> => {
     options.layout.dockLocation === 'left' ? 'left' : 'right';
   const legacyFloating = (
     options.layout as StylebotOptions['layout'] & {
-      floating?: { width?: number; height?: number };
+      floating?: { width?: number; height?: number; top?: number };
     }
   ).floating;
   const layout = Object.fromEntries(
@@ -29,6 +29,8 @@ export const getAll = async (): Promise<StylebotOptions> => {
     typeof legacyFloating?.height === 'number'
       ? legacyFloating.height
       : undefined;
+  const legacyTop =
+    typeof legacyFloating?.top === 'number' ? legacyFloating.top : undefined;
 
   return {
     ...options,
@@ -37,6 +39,9 @@ export const getAll = async (): Promise<StylebotOptions> => {
       ...(legacyWidth !== undefined ? { width: legacyWidth } : {}),
       ...(layout.height === undefined && legacyHeight !== undefined
         ? { height: legacyHeight }
+        : {}),
+      ...(layout.top === undefined && legacyTop !== undefined
+        ? { top: legacyTop }
         : {}),
       dockLocation,
     },
@@ -100,7 +105,7 @@ export const pruneRetired = (): Promise<void> => {
 
       if (layout) {
         const floating = layout.floating as
-          | { width?: unknown; height?: unknown }
+          | { width?: unknown; height?: unknown; top?: unknown }
           | undefined;
         const normalized = Object.fromEntries(
           Object.entries(layout).filter(
@@ -115,6 +120,12 @@ export const pruneRetired = (): Promise<void> => {
           typeof floating?.height === 'number'
         ) {
           normalized.height = floating.height;
+        }
+        if (
+          typeof normalized.top !== 'number' &&
+          typeof floating?.top === 'number'
+        ) {
+          normalized.top = floating.top;
         }
         normalized.dockLocation =
           normalized.dockLocation === 'left' ? 'left' : 'right';
