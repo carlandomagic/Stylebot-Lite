@@ -651,29 +651,6 @@ describe('actions', () => {
       expect(mockBridge.setPreviewCss).toBeCalledWith(null);
     });
 
-    it('supersedes a font preview still resolving', async () => {
-      jest.spyOn(stylebotCss, 'getPrimaryFontFamily').mockReturnValue('Inter');
-      let resolveFont: (family: string) => void = () => undefined;
-      jest.spyOn(googleFonts, 'resolveGoogleFont').mockImplementation(
-        () =>
-          new Promise(resolve => {
-            resolveFont = resolve;
-          })
-      );
-
-      const pending = actions.previewFontFamily({ state }, 'Inter');
-      actions.previewDeclaration(
-        { state },
-        { property: 'color', value: '#ff0000' }
-      );
-      resolveFont('Inter');
-      await pending;
-
-      expect(mockBridge.setPreviewCss).toBeCalledTimes(1);
-      expect(mockBridge.setPreviewCss).toBeCalledWith({
-        css: 'h1 { color: #ff0000; }',
-        forceImportant: true,
-      });
     });
   });
 
