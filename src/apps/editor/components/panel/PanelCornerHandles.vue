@@ -7,7 +7,7 @@
       :class="corner"
       role="separator"
       tabindex="0"
-      aria-label="Resize the panel"
+      :aria-label="t('resize_the_panel')"
       @pointerdown.stop="onDown($event, corner)"
       @pointermove.stop="onMove"
       @pointerup.stop="onUp"
