@@ -517,7 +517,9 @@ describe('actions', () => {
         .mockImplementation((css: string) => css);
       jest
         .spyOn(stylebotCss, 'addGoogleWebFontImport')
-        .mockImplementation((family: string, css: string) => `@import ${family};\n${css}`);
+        .mockImplementation(
+          (family: string, css: string) => `@import ${family};\n${css}`
+        );
     });
 
     it('applies the declaration and imports a Google font', async () => {
