@@ -65,8 +65,6 @@ export type ApplyCssArgs = {
   merge?: UndoMerge;
 };
 
-const RECENT_FONTS_LIMIT = 10;
-
 /**
  * Applies an undo or redo move.
  */
@@ -85,7 +83,6 @@ const stepHistory = (
 // Bumped per apply/preview so that, after its awaits, a call superseded by a
 // newer one does nothing: the latest one owns the stylesheet.
 let fontRequest = 0;
-let previewRequest = 0;
 let computedStylesRequest = 0;
 let appliedDeclarationsRequest = 0;
 let pageDeclarationsRequest = 0;
@@ -253,23 +250,6 @@ export default {
   ): void {
     setOption('lastColorSet', lastColorSet);
     commit('setOptions', { ...state.options, lastColorSet });
-  },
-
-  /**
-   * Moves a font to the front of the recently used list, which the font
-   * picker shows by default.
-   */
-  rememberFont(
-    { state, commit }: { state: State; commit: Commit },
-    font: string
-  ): void {
-    const fonts = [
-      font,
-      ...state.options.fonts.filter(item => item !== font),
-    ].slice(0, RECENT_FONTS_LIMIT);
-
-    setOption('fonts', fonts);
-    commit('setOptions', { ...state.options, fonts });
   },
 
   applyCss(
@@ -615,51 +595,6 @@ export default {
     }
 
     getPageBridge().setPreviewCss(null);
-  },
-
-  /**
-   * Shows a font-family value on the active selector without saving it, via
-   * a separate stylesheet. An empty value removes the preview.
-   */
-  async previewFontFamily(
-    { state }: { state: State },
-    value: string
-  ): Promise<void> {
-    const request = ++previewRequest;
-
-    if (!state.activeSelector) {
-      return;
-    }
-
-    if (!value) {
-      getPageBridge().setPreviewCss(null);
-      return;
-    }
-
-    const family = getPrimaryFontFamily(value);
-    let css = `${state.activeSelector} { font-family: ${value}; }`;
-
-    const googleFont = family ? await resolveGoogleFont(family) : null;
-
-    if (googleFont) {
-      css = addGoogleWebFontImport(googleFont, css);
-    }
-
-    if (request !== previewRequest) {
-      return;
-    }
-
-    // Typed text may not be valid CSS; then there's nothing to preview.
-    try {
-      postcss.parse(css);
-    } catch {
-      return;
-    }
-
-    getPageBridge().setPreviewCss({
-      css,
-      forceImportant: state.forceImportant,
-    });
   },
 
   /**
