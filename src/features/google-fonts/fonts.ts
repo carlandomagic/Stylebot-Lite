@@ -12,7 +12,18 @@ const loadGoogleFonts = (): Promise<Array<string>> => {
   }
 
   pending = fetch(chrome.runtime.getURL('google-fonts/fonts.json'))
-    .then(response => response.json() as Promise<Array<string>>)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Could not load the bundled Google Fonts list');
+      }
+
+      return response.json() as Promise<unknown>;
+    })
+    .then(fonts =>
+      Array.isArray(fonts)
+        ? fonts.filter((font): font is string => typeof font === 'string')
+        : []
+    )
     .catch(() => {
       pending = null;
       return [];
