@@ -19,7 +19,8 @@ test('corner resize persists on both docked sides', async ({
   let editorRoot = await openEditor(page, openPopup);
   let panel = editorRoot.locator('.stylebot-docked');
 
-  await page.locator('body').click({ position: { x: 700, y: 600 } });
+  // The editor host overlays the page, so send the shortcut without clicking
+  // through that overlay first.
   await page.keyboard.press('l');
   await expect(panel).toHaveClass(/left/);
 
