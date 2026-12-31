@@ -91,12 +91,18 @@ export default Vue.extend({
     minWidth(): number {
       const minimum = this.viewport.width <= 600 ? 240 : MIN_WIDTH;
 
-      return Math.min(minimum, Math.max(1, this.viewport.width - HORIZONTAL_GAP * 2));
+      return Math.min(
+        minimum,
+        Math.max(1, this.viewport.width - HORIZONTAL_GAP * 2)
+      );
     },
 
     maxWidth(): number {
       if (this.viewport.width <= 600) {
-        return Math.max(this.minWidth, this.viewport.width - HORIZONTAL_GAP * 2);
+        return Math.max(
+          this.minWidth,
+          this.viewport.width - HORIZONTAL_GAP * 2
+        );
       }
 
       return Math.max(
@@ -128,7 +134,10 @@ export default Vue.extend({
 
       return Math.min(
         Math.max(VERTICAL_MARGIN, Math.round(value)),
-        Math.max(VERTICAL_MARGIN, this.viewport.height - this.height - VERTICAL_MARGIN)
+        Math.max(
+          VERTICAL_MARGIN,
+          this.viewport.height - this.height - VERTICAL_MARGIN
+        )
       );
     },
   },
@@ -184,7 +193,10 @@ export default Vue.extend({
         height,
         top: Math.min(
           Math.max(VERTICAL_MARGIN, Math.round(geometry.top)),
-          Math.max(VERTICAL_MARGIN, this.viewport.height - height - VERTICAL_MARGIN)
+          Math.max(
+            VERTICAL_MARGIN,
+            this.viewport.height - height - VERTICAL_MARGIN
+          )
         ),
       };
 
@@ -202,7 +214,10 @@ export default Vue.extend({
       const reserve =
         this.layout.adjustPageLayout && this.visible && !this.capturing;
 
-      reservePageSpace(reserve ? this.placement : null, this.width + HORIZONTAL_GAP);
+      reservePageSpace(
+        reserve ? this.placement : null,
+        this.width + HORIZONTAL_GAP
+      );
     },
   },
 });
