@@ -123,14 +123,10 @@ export default Vue.extend({
     },
 
     recordFocus(event: MouseEvent): void {
-      this.wasFocusedBeforePress = document.activeElement === event.target;
+      this.wasFocusedBeforePress = document.activeElement === this.getInputElement();
     },
 
-    toggleIfEmpty(
-      open: boolean,
-      show: () => void,
-      hide: () => void
-    ): void {
+    toggleIfEmpty(open: boolean, show: () => void, hide: () => void): void {
       if (this.draft.trim()) {
         hide();
       } else if (this.wasFocusedBeforePress && open) {
