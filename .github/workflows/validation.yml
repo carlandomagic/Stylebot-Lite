@@ -1,7 +1,4 @@
 name: validation
-permissions:
-  contents: write
-
 on:
   push:
     branches:
@@ -14,9 +11,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
       - name: Use Node from .nvmrc
         uses: actions/setup-node@v4
@@ -34,28 +28,8 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Format changed files for this PR
-        if: github.event_name == 'pull_request'
-        run: >
-          yarn prettier --write
-          e2e/editor-panel-layout.spec.ts
-          src/apps/editor/components/panel/PanelCornerHandles.vue
-          src/apps/editor/components/TheStylebotResizer.vue
-          src/apps/editor/store/actions.test.ts
-
       - name: Check formatting
         run: yarn format:check
-
-      - name: Commit formatter changes
-        if: github.event_name == 'pull_request'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add e2e/editor-panel-layout.spec.ts src/apps/editor/components/panel/PanelCornerHandles.vue src/apps/editor/components/TheStylebotResizer.vue src/apps/editor/store/actions.test.ts
-          if ! git diff --cached --quiet; then
-            git commit -m "Apply Prettier formatting"
-            git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
-          fi
 
       - name: Lint
         run: yarn lint
