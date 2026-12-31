@@ -650,8 +650,6 @@ describe('actions', () => {
 
       expect(mockBridge.setPreviewCss).toBeCalledWith(null);
     });
-
-    });
   });
 
   describe('refreshComputedStyles', () => {
