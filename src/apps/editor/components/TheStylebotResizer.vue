@@ -96,7 +96,7 @@ export default Vue.extend({
 
     maxWidth(): number {
       if (this.viewport.width <= 600) {
-        return Math.max(this.minWidth, this.viewport.width - MARGIN * 2);
+        return Math.max(this.minWidth, this.viewport.width - HORIZONTAL_GAP * 2);
       }
 
       return Math.max(
