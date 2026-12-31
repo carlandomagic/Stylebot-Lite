@@ -181,6 +181,7 @@ describe('getAll', () => {
     expect((await getAll()).layout).toEqual({
       width: 420,
       height: 520,
+      top: 40,
       adjustPageLayout: true,
       dockLocation: 'right',
     });
@@ -255,6 +256,7 @@ describe('pruneRetired', () => {
       layout: {
         width: 420,
         height: 500,
+        top: 60,
         adjustPageLayout: false,
         dockLocation: 'right',
       },
