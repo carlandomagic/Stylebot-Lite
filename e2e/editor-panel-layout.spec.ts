@@ -38,7 +38,6 @@ test('docked width, height, and side persist across mode changes and reopening',
   );
   await page.mouse.up();
 
-  box = (await panel.boundingBox())!;
   const heightHandle = await panel.locator('.height-edge').boundingBox();
   await page.mouse.move(
     heightHandle!.x + heightHandle!.width / 2,
