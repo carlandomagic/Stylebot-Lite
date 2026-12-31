@@ -18,7 +18,11 @@
 import Vue from 'vue';
 
 import { STextInput } from '@stylebot/components';
-import { getDeclarationValue, getPrimaryFontFamily, unquoteFamily } from '@stylebot/css';
+import {
+  getDeclarationValue,
+  getPrimaryFontFamily,
+  unquoteFamily,
+} from '@stylebot/css';
 
 import PropertyRow from '../basic/PropertyRow.vue';
 import { computedFontPlaceholder } from '../../utils/computed-placeholder';
