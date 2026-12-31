@@ -19,6 +19,8 @@ export type StylebotLayout = {
   width: number;
   // Height is absent on older installs, which use the available viewport height.
   height?: number;
+  // Vertical offset from the viewport top; absent on older installs.
+  top?: number;
   adjustPageLayout: boolean;
   dockLocation: StylebotDockLocation;
 };
