@@ -80,8 +80,7 @@ const stepHistory = (
   dispatch('applyCss', { css: move.css, record: false });
 };
 
-// Bumped per apply/preview so that, after its awaits, a call superseded by a
-// newer one does nothing: the latest one owns the stylesheet.
+// Bumped per font apply so a slower lookup cannot overwrite a newer choice.
 let fontRequest = 0;
 let computedStylesRequest = 0;
 let appliedDeclarationsRequest = 0;
@@ -594,8 +593,8 @@ export default {
   },
 
   /**
-   * Shows a declaration on the active selector without saving it, in the
-   * same stylesheet as the font preview. An empty value removes the preview.
+   * Shows a declaration on the active selector without saving it. An empty
+   * value removes the preview.
    */
   previewDeclaration(
     { state }: { state: State },
