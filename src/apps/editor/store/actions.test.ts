@@ -68,15 +68,13 @@ describe('actions', () => {
 
       jest.spyOn(chromeUtils, 'setOption').mockResolvedValue({ ok: true });
 
-      await expect(
-        actions.setLayout({ state, commit }, layout)
-      ).resolves.toBe(true);
+      await expect(actions.setLayout({ state, commit }, layout)).resolves.toBe(true);
 
       expect(chromeUtils.setOption).toHaveBeenCalledWith('layout', layout);
       expect(state.options.layout).toEqual(layout);
     });
 
-    it('restores the last confirmed layout when storage rejects a write', async () => {
+    it('restores the layout when storage rejects a write', async () => {
       const state = { ...mockState, options: { ...mockState.options } };
       const previousLayout = state.options.layout;
       const commit = (type: string, value: unknown) => {
@@ -89,9 +87,7 @@ describe('actions', () => {
 
       jest.spyOn(chromeUtils, 'setOption').mockResolvedValue({ ok: false });
 
-      await expect(
-        actions.setLayout({ state, commit }, layout)
-      ).resolves.toBe(false);
+      await expect(actions.setLayout({ state, commit }, layout)).resolves.toBe(false);
 
       expect(state.options.layout).toBe(previousLayout);
     });
