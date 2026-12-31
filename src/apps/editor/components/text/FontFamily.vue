@@ -9,7 +9,7 @@
       autocapitalize="off"
       spellcheck="false"
       @change="apply"
-      @keyup.enter="apply(draft)"
+      @keyup.enter.native="apply(draft)"
     />
   </property-row>
 </template>
