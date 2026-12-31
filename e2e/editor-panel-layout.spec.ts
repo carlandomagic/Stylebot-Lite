@@ -19,6 +19,7 @@ test('docked width, height, and side persist across mode changes and reopening',
   let panel = editorRoot.locator('.stylebot-docked');
 
   // Move the panel to the hard left dock using its existing keyboard shortcut.
+  await page.locator('body').click({ position: { x: 700, y: 600 } });
   await page.keyboard.press('l');
   await expect(panel).toHaveClass(/left/);
 
