@@ -3,7 +3,7 @@ import { openEditor } from './helpers';
 
 const PAGE_HTML = '<!doctype html><html><body><h1>Test page</h1></body></html>';
 
-test('docked panel geometry persists after reopening', async ({
+test('docked corner resizing follows both pointer axes and persists geometry', async ({
   context,
   extension,
   openPopup,
@@ -19,45 +19,32 @@ test('docked panel geometry persists after reopening', async ({
   let editorRoot = await openEditor(page, openPopup);
   let panel = editorRoot.locator('.stylebot-docked');
 
-  // Move the panel to the hard left dock using its existing keyboard shortcut.
   await page.locator('body').click({ position: { x: 700, y: 600 } });
   await page.keyboard.press('l');
   await expect(panel).toHaveClass(/left/);
 
-  // Increase width, then reduce height using the two docked resize edges.
-  let box = (await panel.boundingBox())!;
-  const widthEdge = panel.locator('.width-edge');
-  const widthHandle = await widthEdge.boundingBox();
+  // On the left dock, the top-right corner follows horizontal and vertical
+  // movement together. Its opposite bottom-left corner remains stationary.
+  const before = (await panel.boundingBox())!;
+  const handle = panel.locator('.corner-handle.top-right');
+  const handleBox = (await handle.boundingBox())!;
   await page.mouse.move(
-    widthHandle!.x + widthHandle!.width / 2,
-    box.y + 200
+    handleBox.x + handleBox.width / 2,
+    handleBox.y + handleBox.height / 2
   );
   await page.mouse.down();
   await page.mouse.move(
-    widthHandle!.x + widthHandle!.width / 2 + 70,
-    box.y + 200
+    handleBox.x + handleBox.width / 2 + 70,
+    handleBox.y + handleBox.height / 2 + 40
   );
   await page.mouse.up();
 
-  const heightHandle = await panel.locator('.height-edge').boundingBox();
-  await page.mouse.move(
-    heightHandle!.x + heightHandle!.width / 2,
-    heightHandle!.y + heightHandle!.height / 2
-  );
-  await page.mouse.down();
-  await page.mouse.move(
-    heightHandle!.x + heightHandle!.width / 2,
-    heightHandle!.y + heightHandle!.height / 2 - 110
-  );
-  await page.mouse.up();
-
-  await expect(panel).not.toHaveClass(/floating/);
   const resized = (await panel.boundingBox())!;
-  expect(resized.width).toBeGreaterThan(420);
-  expect(resized.height).toBeLessThan(650);
-  expect(resized.height).toBeGreaterThan(450);
+  expect(resized.width).toBeGreaterThan(before.width + 40);
+  expect(resized.height).toBeLessThan(before.height - 20);
+  expect(resized.y).toBeGreaterThan(before.y + 20);
+  expect(resized.x).toBeCloseTo(before.x, 0);
 
-  // Switching editor modes must not remount or reset the docked geometry.
   await page.keyboard.press('c');
   await expect(panel).toBeVisible();
   await page.keyboard.press('b');
@@ -75,15 +62,17 @@ test('docked panel geometry persists after reopening', async ({
       dockLocation: 'left',
       width: Math.round(resized.width),
       height: Math.round(resized.height),
+      top: Math.round(resized.y),
     });
-  await page.reload();
 
+  await page.reload();
   editorRoot = await openEditor(page, openPopup);
   panel = editorRoot.locator('.stylebot-docked');
   await expect(panel).toHaveClass(/left/);
   const afterReload = (await panel.boundingBox())!;
 
   expect(afterReload.x).toBeCloseTo(beforeReload.x, 0);
+  expect(afterReload.y).toBeCloseTo(beforeReload.y, 0);
   expect(afterReload.width).toBeCloseTo(beforeReload.width, 0);
   expect(afterReload.height).toBeCloseTo(beforeReload.height, 0);
 });
