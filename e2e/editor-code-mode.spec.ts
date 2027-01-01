@@ -33,7 +33,7 @@ test('code editor persists CSS', async ({ context, openPopup }) => {
   await expect(page.locator('h1')).toHaveCSS('color', 'rgb(255, 0, 128)');
 });
 
-test('editor theme follows panel appearance', async ({ context, openPopup }) => {
+test('editor theme updates live', async ({ context, openPopup }) => {
   await servePage(context, PAGE_HTML);
   const page = await context.newPage();
   await page.goto(PAGE_URL);
