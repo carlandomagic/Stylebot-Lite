@@ -18,9 +18,10 @@ test('keys do not change editor state', async ({ context, openPopup }) => {
   await expect(panel).toHaveClass(/right/);
 
   await page.keyboard.press('c');
-  await expect(
-    editorRoot.getByRole('tab', { name: 'Basic' })
-  ).toHaveAttribute('aria-selected', 'true');
+  await expect(editorRoot.getByRole('tab', { name: 'Basic' })).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
 
   await page.keyboard.press('Escape');
   await expect(editorRoot.locator('.stylebot-content')).toBeVisible();
@@ -74,13 +75,15 @@ test('corner resize persists on both docked sides', async ({
   expect(resized.y + resized.height).toBeCloseTo(before.y + before.height, 0);
 
   await editorRoot.getByRole('tab', { name: 'Code' }).click();
-  await expect(
-    editorRoot.getByRole('tab', { name: 'Code' })
-  ).toHaveAttribute('aria-selected', 'true');
+  await expect(editorRoot.getByRole('tab', { name: 'Code' })).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
   await editorRoot.getByRole('tab', { name: 'Basic' }).click();
-  await expect(
-    editorRoot.getByRole('tab', { name: 'Basic' })
-  ).toHaveAttribute('aria-selected', 'true');
+  await expect(editorRoot.getByRole('tab', { name: 'Basic' })).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
 
   const beforeReload = (await panel.boundingBox())!;
   await expect
