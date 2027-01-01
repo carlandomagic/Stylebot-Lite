@@ -10,7 +10,6 @@ export const defaultOptions: StylebotOptions = {
     dockLocation: 'right',
   },
   appearance: 'system',
-  codeTheme: 'stylebot',
   lastColorSet: 'neutrals',
   activeStyleBadge: false,
 };

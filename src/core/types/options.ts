@@ -26,22 +26,12 @@ export type StylebotLayout = {
 };
 
 export type StylebotAppearance = 'light' | 'dark' | 'system';
-export type StylebotCodeTheme =
-  | 'stylebot'
-  | 'catppuccin'
-  | 'github'
-  | 'gruvbox'
-  | 'rose-pine'
-  | 'solarized';
-
 export type StylebotOptions = {
   contextMenu: boolean;
   layout: StylebotLayout;
   mode: StylebotEditingMode;
   basicModeCollapsedSections: StylebotCollapsedSections;
   appearance: StylebotAppearance;
-  // Colour theme for the code editor, shown in its light or dark variant.
-  codeTheme: StylebotCodeTheme;
   // Key of the last-picked Palette option — a built-in set, or a scheme name from color-schemes.ts.
   lastColorSet: string;
   // Shows the number of styles active on the page on the toolbar icon.

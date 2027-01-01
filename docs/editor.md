@@ -26,4 +26,4 @@ The window remembers its size and position, so it reopens where it was left.
 
 The editor keeps an in-memory undo stack while it is open. Each CSS edit records the CSS it replaced; Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z move through those snapshots by applying the CSS again through the normal page and storage path. Rapid changes from one control can be grouped into one step. Housekeeping changes are not recorded, and closing the editor discards the stack.
 
-The code editor has its own text-model undo history. CSS applied by the panel is sent as an undoable model edit, so it does not reset the code editor's own history.
+The native text editor uses the browser's text-editing undo history. CSS applied by the panel is sent as an undoable model edit, so it does not reset the code editor's own history.
