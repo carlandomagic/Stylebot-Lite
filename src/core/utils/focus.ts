@@ -1,14 +1,6 @@
-// Scripted focus that should look like keyboard focus, even when the key was
-// pressed in another document (the Monaco iframe).
-export const KEYBOARD_FOCUS: FocusOptions & { focusVisible: boolean } = {
-  preventScroll: true,
-  focusVisible: true,
-};
-
 /**
- * Whether keys pressed in the element are text entry, which single-key
- * shortcuts must leave alone. A combobox counts even when it shows its
- * value as something else, since typing on it edits that value.
+ * Whether the target is a text-entry control. A combobox counts even when
+ * it shows its value as something else, since typing on it edits that value.
  */
 export const isFieldTarget = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement &&

@@ -5,7 +5,6 @@ import { isCodeTheme, loadCodeTheme } from './themes';
 import type { IframeMessage, ParentMessage } from '@stylebot/monaco-editor';
 import { t } from '@stylebot/i18n';
 import type { StylebotCodeTheme } from '@stylebot/types';
-import { isSaveShortcut } from '@stylebot/utils';
 
 declare global {
   // Must stay an interface: augmenting Window relies on declaration merging.
@@ -66,7 +65,7 @@ class MonacEditorIframe {
     });
     if (this.shouldUsePlainTextEditor()) {
       this.initPlainTextEditor();
-      this.attachPlainTextListeners();
+      this.attachPlainTextMessageListener();
       this.postMessage({ type: 'stylebotMonacoIframeLoaded' });
     } else {
       this.shiki = Promise.all([
@@ -185,16 +184,7 @@ class MonacEditorIframe {
     });
   }
 
-  attachPlainTextListeners(): void {
-    window.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        this.postMessage({ type: 'stylebotEscapePressed' });
-      } else if (this.variant === 'options' && isSaveShortcut(event)) {
-        event.preventDefault();
-        this.postMessage({ type: 'stylebotSavePressed' });
-      }
-    });
-
+  attachPlainTextMessageListener(): void {
     window.addEventListener('message', (message: { data: ParentMessage }) => {
       if (message.data.type === 'stylebotCssUpdate') {
         this.handlePlainTextCssUpdate(
@@ -578,16 +568,6 @@ class MonacEditorIframe {
     window.addEventListener('resize', () => {
       this.editor.layout();
       this.editor.updateOptions(this.getEditorOptions());
-    });
-
-    // The parent's Escape listener never sees this — separate document. Monaco stops propagation when it handles Escape internally.
-    window.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        this.postMessage({ type: 'stylebotEscapePressed' });
-      } else if (this.variant === 'options' && isSaveShortcut(event)) {
-        event.preventDefault();
-        this.postMessage({ type: 'stylebotSavePressed' });
-      }
     });
 
     window.addEventListener('message', (message: { data: ParentMessage }) => {

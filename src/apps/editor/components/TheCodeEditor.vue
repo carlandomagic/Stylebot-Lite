@@ -177,10 +177,6 @@ export default Vue.extend({
           this.$store.dispatch('setCodeTheme', message.data.codeTheme);
           break;
 
-        case 'stylebotEscapePressed':
-          this.applyTypedCss.flush();
-          this.$emit('leave');
-          break;
       }
     },
 

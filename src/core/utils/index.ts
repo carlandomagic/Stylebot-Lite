@@ -5,8 +5,6 @@ export { throttle } from './throttle';
 export { splitCommaList } from './split-comma-list';
 export { splitAround } from './split-around';
 export type { TextPart } from './split-around';
-export { isMac } from './is-mac';
-export { isSaveShortcut } from './save-shortcut';
 export { isIPhone } from './is-iphone';
 export {
   getPageSupport,

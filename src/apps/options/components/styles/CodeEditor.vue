@@ -79,9 +79,6 @@ export default Vue.extend({
           });
           break;
 
-        case 'stylebotSavePressed':
-          this.$emit('save');
-          break;
       }
     },
 
