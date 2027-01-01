@@ -6,7 +6,7 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import type { StylebotCommands, StylebotAppearance } from '@stylebot/types';
+import type { StylebotAppearance } from '@stylebot/types';
 import { SThemeProvider } from '@stylebot/components';
 
 import TheStylebot from './TheStylebot.vue';
@@ -28,10 +28,6 @@ export default Vue.extend({
   computed: {
     visible(): boolean {
       return this.$store.state.visible;
-    },
-
-    commands(): StylebotCommands | undefined {
-      return this.$store.state.commands;
     },
 
     appearance(): StylebotAppearance {
