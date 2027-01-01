@@ -25,9 +25,6 @@ const englishMessages = () =>
   ).messages;
 const { SRC_DIR, packageDirs } = require('./scripts/lib/src-packages');
 
-// Shiki's packages need esbuild; see scripts/webpack/esbuild-bundle-loader.
-const shikiModule = path.join(SRC_DIR, 'apps/monaco-iframe/shiki.ts');
-
 const isPreview = process.env.STYLEBOT_PREVIEW === '1';
 const getOutputPath = () =>
   isPreview ? `${__dirname}/preview-dist` : `${__dirname}/dist`;
@@ -84,10 +81,6 @@ const config = {
     minimizer: [
       new TerserPlugin({
         parallel: true,
-        // The monaco-editor package under min/vs is copied in pre-minified
-        // (see CopyPlugin below) and uses syntax newer than this project's
-        // pinned Terser can parse, so re-minifying it just breaks the build.
-        exclude: /monaco-editor\/iframe\/node_modules\/monaco-editor/,
         terserOptions: {
           ecma: 6,
           output: {
@@ -123,13 +116,6 @@ const config = {
       {
         resourceQuery: /type=style/,
         sideEffects: true,
-      },
-      {
-        test: shikiModule,
-        loader: path.resolve(
-          __dirname,
-          'scripts/webpack/esbuild-bundle-loader'
-        ),
       },
       {
         test: /\.ts$/,
@@ -209,40 +195,17 @@ const config = {
           transform: transformHtml,
         },
         {
-          from: 'apps/monaco-iframe/index.html',
-          to: 'monaco-editor/iframe/index.html',
+          from: 'apps/code-editor/index.html',
+          to: 'code-editor/iframe/index.html',
           transform: transformHtml,
         },
         {
-          from: 'apps/monaco-iframe/options-index.html',
-          to: 'monaco-editor/iframe/options-index.html',
-          transform: transformHtml,
+          from: 'apps/code-editor/theme-init.js',
+          to: 'code-editor/iframe/theme-init.js',
         },
         {
-          from: 'apps/monaco-iframe/theme-init.js',
-          to: 'monaco-editor/iframe/theme-init.js',
-        },
-        {
-          from: 'apps/monaco-iframe/editor.css',
-          to: 'monaco-editor/iframe/editor.css',
-        },
-        {
-          from: '../node_modules/monaco-editor/min/**/*',
-          to: 'monaco-editor/iframe/monaco-editor/',
-          // The editor only edits CSS. AMO's linter can't parse the TypeScript
-          // worker. Ignore patterns only match as absolute paths here.
-          globOptions: {
-            ignore: [
-              'language/{html,json,typescript}/**',
-              'assets/{html,json,ts}.worker-*.js',
-            ].map(pattern =>
-              path.join(__dirname, 'node_modules/monaco-editor/min/vs', pattern)
-            ),
-          },
-        },
-        {
-          from: '../node_modules/requirejs/require.js',
-          to: 'monaco-editor/iframe/node_modules/requirejs/require.js',
+          from: 'apps/code-editor/editor.css',
+          to: 'code-editor/iframe/editor.css',
         },
         {
           from: 'assets/_locales/*.config',
@@ -314,9 +277,7 @@ const clientConfig = {
     'editor/app': './apps/editor/app.ts',
     options: './apps/options/index.ts',
     'inject-css/index': './apps/content/content-script.ts',
-    'monaco-editor/iframe/index': './apps/monaco-iframe/index.ts',
-    'monaco-editor/iframe/options-index':
-      './apps/monaco-iframe/options-index.ts',
+    'code-editor/iframe/index': './apps/code-editor/index.ts',
   },
   // Webpack's `global` shim falls back to `new Function` in the bundles loaded
   // with import(), which a strict page CSP blocks and reports as an issue.

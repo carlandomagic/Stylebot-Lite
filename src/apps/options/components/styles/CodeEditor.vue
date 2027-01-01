@@ -8,7 +8,7 @@ import Vue from 'vue';
 import type {
   IframeMessage,
   ParentUpdateCssMessage,
-} from '@stylebot/monaco-editor';
+} from '@stylebot/code-editor';
 
 import CodeEditorIframe from './CodeEditorIframe.vue';
 
@@ -64,20 +64,14 @@ export default Vue.extend({
       data: IframeMessage;
     }): void {
       switch (message.data.type) {
-        case 'stylebotMonacoIframeLoaded':
+        case 'stylebotCodeEditorLoaded':
           this.handleIframeLoaded();
           break;
 
-        case 'stylebotMonacoIframeCssUpdated':
+        case 'stylebotCodeEditorCssUpdated':
           this.handleIframeCssUpdate(message.data.css);
           break;
 
-        case 'stylebotCodeThemePicked':
-          this.$store.dispatch('setOption', {
-            name: 'codeTheme',
-            value: message.data.codeTheme,
-          });
-          break;
       }
     },
 

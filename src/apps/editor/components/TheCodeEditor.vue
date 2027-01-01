@@ -16,7 +16,7 @@ import type {
   IframeMessage,
   ParentUpdateCssMessage,
   ParentFocusEditorMessage,
-} from '@stylebot/monaco-editor';
+} from '@stylebot/code-editor';
 import type { Debounced } from '@stylebot/utils';
 import { debounce } from '@stylebot/utils';
 
@@ -164,17 +164,14 @@ export default Vue.extend({
       data: IframeMessage;
     }): void {
       switch (message.data.type) {
-        case 'stylebotMonacoIframeLoaded':
+        case 'stylebotCodeEditorLoaded':
           this.handleIframeLoaded();
           break;
 
-        case 'stylebotMonacoIframeCssUpdated':
+        case 'stylebotCodeEditorCssUpdated':
           this.handleIframeCssUpdate(message.data.css);
           break;
 
-        case 'stylebotCodeThemePicked':
-          this.$store.dispatch('setCodeTheme', message.data.codeTheme);
-          break;
       }
     },
 
