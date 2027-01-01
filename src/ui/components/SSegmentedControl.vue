@@ -17,7 +17,6 @@
       :key="option.value"
       :grow="!fit"
       :text="option.title"
-      :shortcut="option.shortcut"
     >
       <button
         type="button"
@@ -52,7 +51,6 @@ type Option = {
   value: string | number;
   label?: string;
   title?: string;
-  shortcut?: string;
 };
 
 export default Vue.extend({

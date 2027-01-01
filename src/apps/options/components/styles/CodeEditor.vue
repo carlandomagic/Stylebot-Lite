@@ -78,10 +78,6 @@ export default Vue.extend({
             value: message.data.codeTheme,
           });
           break;
-
-        case 'stylebotSavePressed':
-          this.$emit('save');
-          break;
       }
     },
 

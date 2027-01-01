@@ -2,14 +2,8 @@
   <div ref="root" class="tabs" role="tablist">
     <span class="tab-indicator" :class="{ ready }" :style="indicatorStyle" />
 
-    <s-tooltip
-      v-for="tab in tabs"
-      :key="tab.value"
-      :text="tab.title"
-      :shortcut="tab.shortcut"
-    >
+    <s-tooltip v-for="tab in tabs" :key="tab.value" :text="tab.title">
       <button
-        ref="tabButtons"
         type="button"
         class="tab"
         :class="{ active: tab.value === value }"
@@ -33,7 +27,6 @@ type Tab = {
   value: string | number;
   label: string;
   title?: string;
-  shortcut?: string;
   disabled?: boolean;
 };
 
@@ -109,16 +102,6 @@ export default Vue.extend({
   },
 
   methods: {
-    focusSelectedTab(options?: FocusOptions): void {
-      const { tabButtons } = this.$refs;
-      const index = this.tabs.findIndex(tab => tab.value === this.value);
-      const button = Array.isArray(tabButtons) ? tabButtons[index] : undefined;
-
-      if (button instanceof HTMLElement) {
-        button.focus(options);
-      }
-    },
-
     measure(): void {
       const root = this.$refs.root as HTMLElement | undefined;
       const labels = this.$refs.tabLabels as Array<HTMLElement> | undefined;

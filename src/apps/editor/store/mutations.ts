@@ -131,10 +131,6 @@ export default {
     state.selectors = selectors;
   },
 
-  setHelp(state: State, value: boolean): void {
-    state.help = value;
-  },
-
   setForceImportant(state: State, value: boolean): void {
     state.forceImportant = value;
   },

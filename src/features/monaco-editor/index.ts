@@ -15,10 +15,6 @@ export type IframeEscapeMessage = {
   type: 'stylebotEscapePressed';
 };
 
-export type IframeSaveMessage = {
-  type: 'stylebotSavePressed';
-};
-
 export type IframeCodeThemePickedMessage = {
   type: 'stylebotCodeThemePicked';
   codeTheme: StylebotCodeTheme;
@@ -28,8 +24,7 @@ export type IframeMessage =
   | IframeCodeThemePickedMessage
   | IframeCssUpdatedMessage
   | IframeLoadedMessage
-  | IframeEscapeMessage
-  | IframeSaveMessage;
+  | IframeEscapeMessage;
 
 export type ParentUpdateCssMessage = {
   type: 'stylebotCssUpdate';

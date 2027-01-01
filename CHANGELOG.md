@@ -91,7 +91,7 @@
 
 - Forked as Stylebot Lite with a mobile-first popup, editor and Options layout.
 - Kept visual element picking, live CSS editing, per-site styles and local JSON backups.
-- Removed Google Drive sync and OAuth, gallery publishing and previews, reader mode, and unused global shortcuts.
+- Removed Google Drive sync and OAuth, gallery publishing and previews, and reader mode.
 - Simplified the popup and profile controls while retaining legacy profile data in saved styles and backups.
 - Added signed CRX packaging, a hosted update manifest and Edge Android MDM output.
 
@@ -184,7 +184,6 @@
 
 - Remove Chat; to restyle pages with AI, use the `stylebot` command line with a coding agent like Claude Code (#1190)
 - Hide the inspect highlight when the pointer leaves the page, and stop inspecting when the editor's Options menu opens
-- Fix shortcut labels in the options page's Basics being too bright in dark mode
 
 ## Version 4.0.1 (October 2026)
 
@@ -206,7 +205,6 @@
 - Make Google Drive sync more robust: edits from different computers are merged, and sync runs on its own every 30 minutes and after you edit (#975, #976, #977, #1156, #1160)
 - Apply styles inside shadow DOM, so they work on sites built with web components
 - Redesign the options page's Styles, style editor, Basics and version history pages, and review a backup before importing it (#964, #1135)
-- Move Stylebot's shortcuts into the browser's shortcut settings; in Chrome and Edge, shortcuts you changed are back to their defaults (#1117)
 - Install styles from the stylebot.dev gallery as new profiles
 - Load pages faster by injecting precompiled styles and loading the editor and reader only when needed (#1028, #1041, #1026, #1042)
 - Fix Google Fonts on pages with a strict content security policy, and stop web fonts flashing while editing (#1119, #1166, #1167)
@@ -237,7 +235,7 @@
 ## Version 3.2.0 (September 2026)
 
 - Fix flash of unstyled content on page load and in the CSS editor (#833, #834, #841, #842)
-- Overhaul Readability mode: switch the article-extraction engine to Defuddle for better page cleanup, plus a customizable theme and font, an inline settings dock, an animated loading experience, a keyboard shortcut, and localized menus (#854, #857, #855, #866, #870, #852)
+- Overhaul Readability mode: switch the article-extraction engine to Defuddle for better page cleanup, plus a customizable theme and font, an inline settings dock, an animated loading experience, and localized menus (#854, #857, #855, #866, #870, #852)
 - Fix Readability blank page, flashing, and mid-load/hydrating-page toggle bugs (#848, #850)
 - Redesign the popup UI with dark mode support, a direct settings button, and fully clickable toggle rows (#867, #876, #845)
 - Fix false syntax errors in the CSS editor by upgrading Monaco (#838)
@@ -396,7 +394,7 @@
 
 ## Version 0.2
 
-- Added keyboard shortcuts (when stylebot panel is visible, press ?)
+
 - Added Undo button. You can now undo upto last 5 actions
 - More useful selector dropdown. On hover over a selector, first matched DOM element is highlighted. Also, it's now scrollable
 - Added Height and Width properties to basic mode

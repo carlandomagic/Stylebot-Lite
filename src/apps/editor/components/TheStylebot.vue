@@ -1,26 +1,18 @@
 <template>
   <the-stylebot-resizer>
     <div class="stylebot-content">
-      <the-keyboard-shortcuts-view v-if="help" />
+      <the-header />
 
-      <template v-else>
-        <the-header ref="header" />
+      <div
+        class="stylebot-body"
+        :class="{ 'stable-gutter': mode === 'basic' }"
+        :style="colorPickerVisible ? 'pointer-events: none' : ''"
+      >
+        <the-basic-editor v-if="mode === 'basic'" />
 
-        <div
-          class="stylebot-body"
-          :class="{ 'stable-gutter': mode === 'basic' }"
-          :style="colorPickerVisible ? 'pointer-events: none' : ''"
-        >
-          <the-basic-editor v-if="mode === 'basic'" />
-
-          <!-- Stays mounted (just hidden) once opened — Monaco is too expensive to reload on every mode switch. -->
-          <the-code-editor
-            v-if="codeEditorMounted"
-            v-show="mode === 'code'"
-            @leave="onCodeEditorLeave"
-          />
-        </div>
-      </template>
+        <!-- Stays mounted (just hidden) once opened — Monaco is too expensive to reload on every mode switch. -->
+        <the-code-editor v-if="codeEditorMounted" v-show="mode === 'code'" />
+      </div>
     </div>
   </the-stylebot-resizer>
 </template>
@@ -32,11 +24,8 @@ import TheHeader from './TheHeader.vue';
 import TheCodeEditor from './TheCodeEditor.vue';
 import TheBasicEditor from './TheBasicEditor.vue';
 import TheStylebotResizer from './TheStylebotResizer.vue';
-import TheKeyboardShortcutsView from './shortcuts/TheKeyboardShortcutsView.vue';
 
 import type { StylebotEditingMode } from '@stylebot/types';
-
-type HeaderRef = { focusModeTab(): void };
 
 export default Vue.extend({
   name: 'TheStylebot',
@@ -46,7 +35,6 @@ export default Vue.extend({
     TheBasicEditor,
     TheCodeEditor,
     TheStylebotResizer,
-    TheKeyboardShortcutsView,
   },
 
   data(): { codeEditorMounted: boolean } {
@@ -63,10 +51,6 @@ export default Vue.extend({
     colorPickerVisible(): boolean {
       return this.$store.state.colorPickerVisible;
     },
-
-    help(): boolean {
-      return this.$store.state.help;
-    },
   },
 
   watch: {
@@ -77,12 +61,6 @@ export default Vue.extend({
           this.codeEditorMounted = true;
         }
       },
-    },
-  },
-
-  methods: {
-    onCodeEditorLeave(): void {
-      (this.$refs.header as unknown as HeaderRef).focusModeTab();
     },
   },
 });

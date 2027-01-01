@@ -159,23 +159,6 @@ export default {
     commit('setActiveSelector', '');
   },
 
-  escape({
-    state,
-    commit,
-    dispatch,
-  }: {
-    state: State;
-    commit: Commit;
-    dispatch: Dispatch;
-  }): void {
-    if (state.help) {
-      commit('setHelp', false);
-      return;
-    }
-
-    dispatch('closeStylebot');
-  },
-
   setMode(
     { state, commit }: { state: State; commit: Commit },
     mode: StylebotEditingMode

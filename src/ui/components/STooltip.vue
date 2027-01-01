@@ -26,12 +26,6 @@
       <span class="tooltip-text">
         <slot name="text">{{ text }}</slot>
       </span>
-      <s-shortcut-kbd
-        v-if="shortcut"
-        small
-        class="tooltip-shortcut"
-        :value="shortcut"
-      />
     </div>
   </span>
 </template>
@@ -39,7 +33,6 @@
 <script lang="ts">
 import type { PropType } from 'vue';
 import Vue from 'vue';
-import SShortcutKbd from './SShortcutKbd.vue';
 
 // Delay before showing, to avoid flashing a tooltip on every incidental
 // mouse pass; hiding is instant so it never lingers.
@@ -74,18 +67,8 @@ const trackTabKey = (): void => {
 export default Vue.extend({
   name: 'STooltip',
 
-  components: {
-    SShortcutKbd,
-  },
-
   props: {
     text: {
-      type: String,
-      default: '',
-    },
-
-    // Keyboard shortcut shown as its own chip (e.g. 'esc', 'alt+shift+r').
-    shortcut: {
       type: String,
       default: '',
     },
@@ -352,9 +335,5 @@ export default Vue.extend({
 
 .tooltip-text {
   overflow-wrap: anywhere;
-}
-
-.tooltip-shortcut {
-  opacity: 0.6;
 }
 </style>
