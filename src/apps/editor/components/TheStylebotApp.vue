@@ -1,7 +1,6 @@
 <template>
   <s-theme-provider class="stylebot-app" :mode="appearance">
     <the-stylebot v-if="visible" />
-    <the-keyboard-shortcuts />
   </s-theme-provider>
 </template>
 
@@ -11,7 +10,6 @@ import type { StylebotCommands, StylebotAppearance } from '@stylebot/types';
 import { SThemeProvider } from '@stylebot/components';
 
 import TheStylebot from './TheStylebot.vue';
-import TheKeyboardShortcuts from './shortcuts/TheKeyboardShortcuts.vue';
 
 export default Vue.extend({
   name: 'App',
@@ -19,7 +17,6 @@ export default Vue.extend({
   components: {
     SThemeProvider,
     TheStylebot,
-    TheKeyboardShortcuts,
   },
 
   data(): { previouslyFocused: HTMLElement | null } {

@@ -15,10 +15,7 @@
             close();
           "
         >
-          <span class="menu-item-row">
-            <span>{{ t('undo') }}</span>
-            <s-shortcut-chip small :value="undoShortcuts.undo" />
-          </span>
+          {{ t('undo') }}
         </s-menu-item>
 
         <s-menu-item
@@ -28,10 +25,7 @@
             close();
           "
         >
-          <span class="menu-item-row">
-            <span>{{ t('redo') }}</span>
-            <s-shortcut-chip small :value="undoShortcuts.redo" />
-          </span>
+          {{ t('redo') }}
         </s-menu-item>
 
         <s-menu-divider class="more-menu-divider" />
@@ -73,18 +67,6 @@
 
         <s-menu-item
           @click="
-            keyboardShortcuts();
-            close();
-          "
-        >
-          <span class="menu-item-row">
-            <span>{{ t('keyboard_shortcuts') }}</span>
-            <s-shortcut-chip small :value="editorCommands.help" />
-          </span>
-        </s-menu-item>
-
-        <s-menu-item
-          @click="
             optionsPage();
             close();
           "
@@ -114,7 +96,6 @@ import {
   SMenuDivider,
   SIconButton,
   SSegmentedControl,
-  SShortcutChip,
   SText,
 } from '@stylebot/components';
 import {
@@ -128,20 +109,18 @@ import {
 
 import type {
   StylebotAppearance,
-  StylebotEditorCommands,
   StylebotLayout,
   StylebotDockLocation,
 } from '@stylebot/types';
 
-import { isMac, openOptionsPage, openFeedbackPage } from '@stylebot/utils';
 
-import { undoShortcuts } from '../../store/undo-stack';
+
+
 
 type DockOption = {
   value: StylebotDockLocation;
   icon: string;
   title: string;
-  shortcut: string;
 };
 
 export default Vue.extend({
@@ -154,7 +133,6 @@ export default Vue.extend({
     SMenuDivider,
     SIconButton,
     SSegmentedControl,
-    SShortcutChip,
     SText,
     MoreIcon,
     DockLeftIcon,
@@ -173,16 +151,8 @@ export default Vue.extend({
       return this.$store.getters.canRedo;
     },
 
-    undoShortcuts(): { undo: string; redo: string } {
-      return undoShortcuts(isMac());
-    },
-
     layout(): StylebotLayout {
       return this.$store.state.options.layout;
-    },
-
-    editorCommands(): StylebotEditorCommands {
-      return this.$store.state.editorCommands;
     },
 
     dockOptions(): Array<DockOption> {
@@ -191,13 +161,11 @@ export default Vue.extend({
           value: 'left',
           icon: 'dock-left-icon',
           title: this.t('dock_left_in_page'),
-          shortcut: this.editorCommands.dockLeft,
         },
         {
           value: 'right',
           icon: 'dock-right-icon',
           title: this.t('dock_right_in_page'),
-          shortcut: this.editorCommands.dockRight,
         },
       ];
     },
@@ -250,10 +218,6 @@ export default Vue.extend({
 
     setAppearance(appearance: StylebotAppearance): void {
       this.$store.dispatch('setAppearance', appearance);
-    },
-
-    keyboardShortcuts(): void {
-      this.$store.commit('setHelp', true);
     },
 
     optionsPage(): void {

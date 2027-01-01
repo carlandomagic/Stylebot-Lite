@@ -13,7 +13,7 @@
     </div>
 
     <div class="mode-row">
-      <the-editor-mode-actions ref="modeActions" class="mode-tabs" />
+      <the-editor-mode-actions class="mode-tabs" />
       <the-selector-scopes class="scopes" />
     </div>
   </div>
@@ -31,7 +31,6 @@ import TheEditorModeActions from './header/TheEditorModeActions.vue';
 import { consumeFieldEscape } from '@stylebot/utils';
 
 type InspectorRef = { focus(): void };
-type ModeActionsRef = { focusModeTab(): void };
 type SelectorFieldRef = { peekMatches(): void };
 
 export default Vue.extend({
@@ -67,9 +66,6 @@ export default Vue.extend({
       }
     },
 
-    focusModeTab(): void {
-      (this.$refs.modeActions as unknown as ModeActionsRef).focusModeTab();
-    },
   },
 });
 </script>
