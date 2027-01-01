@@ -23,14 +23,10 @@ export default Vue.extend({
     systemPreference: 'light' | 'dark';
     mql: MediaQueryList | null;
   } {
-    // The iframe is a separate document, so the initial theme has to be
-    // passed in via the URL to avoid a flash before Monaco loads. Later
-    // changes are pushed live — see the resolvedTheme watcher below.
     const appearance = this.$store.state.options?.appearance ?? 'system';
     const theme = resolveAppearance(appearance, getSystemPreference());
 
     return {
-      // Separate entry from the in-page editor's iframe (index.html) — see MonacoEditorIframe.ts.
       src: chrome.runtime.getURL(
         `code-editor/iframe/index.html?theme=${theme}`
       ),
@@ -48,14 +44,12 @@ export default Vue.extend({
     resolvedTheme(): 'light' | 'dark' {
       return resolveAppearance(this.appearance, this.systemPreference);
     },
-
   },
 
   watch: {
     resolvedTheme(theme: 'light' | 'dark') {
       this.postTheme(theme);
     },
-
   },
 
   created() {
@@ -77,14 +71,11 @@ export default Vue.extend({
       this.systemPreference = event.matches ? 'dark' : 'light';
     },
 
-    // The text editor loads — fade the iframe in once it's ready.
     handleMessage(message: { data: IframeMessage }): void {
       if (message.data.type === 'stylebotCodeEditorLoaded') {
         this.ready = true;
-        // Covers a theme change that happened while the iframe was still loading.
         this.postTheme(this.resolvedTheme);
       } else if (message.data.type === 'stylebotEscapePressed') {
-        // Escape moves focus past the editor so Tab can return to the page.
         (this.$refs.exit as HTMLElement).focus();
       }
     },
@@ -94,6 +85,7 @@ export default Vue.extend({
         type: 'stylebotThemeUpdate',
         theme,
       };
+
       (this.$refs.iframe as HTMLIFrameElement).contentWindow?.postMessage(
         message,
         '*'
