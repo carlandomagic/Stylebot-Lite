@@ -1,3 +1,7 @@
+## Version 2.0.10 (January 2027)
+
+- Replace the extension's browser-menu and toolbar icons with the new pixel-art black orb and glowing blue visor.
+
 ## Version 2.0.9 (January 2027)
 
 - Remove keyboard shortcuts and their related menu, commands, help content and code paths, keeping the mobile editor focused on touch interaction.
