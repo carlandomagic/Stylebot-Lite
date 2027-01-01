@@ -78,7 +78,6 @@ export default Vue.extend({
             value: message.data.codeTheme,
           });
           break;
-
       }
     },
 

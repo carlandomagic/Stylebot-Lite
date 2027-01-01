@@ -2,11 +2,7 @@
   <div ref="root" class="tabs" role="tablist">
     <span class="tab-indicator" :class="{ ready }" :style="indicatorStyle" />
 
-    <s-tooltip
-      v-for="tab in tabs"
-      :key="tab.value"
-      :text="tab.title"
-    >
+    <s-tooltip v-for="tab in tabs" :key="tab.value" :text="tab.title">
       <button
         type="button"
         class="tab"

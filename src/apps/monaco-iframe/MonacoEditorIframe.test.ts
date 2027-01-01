@@ -221,7 +221,6 @@ describe('MonacoEditorIframe', () => {
     });
   });
 
-
   describe('code theme', () => {
     const settle = () => new Promise(resolve => setTimeout(resolve, 10));
 

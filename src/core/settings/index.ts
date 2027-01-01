@@ -14,4 +14,3 @@ export const defaultOptions: StylebotOptions = {
   lastColorSet: 'neutrals',
   activeStyleBadge: false,
 };
-
