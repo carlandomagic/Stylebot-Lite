@@ -7,9 +7,6 @@ import {
   undoChange,
 } from './undo-stack';
 
-const key = (init: KeyboardEventInit): KeyboardEvent =>
-  new KeyboardEvent('keydown', init);
-
 describe('undo stack', () => {
   describe('recordChange', () => {
     it('pushes the css being replaced as a new step', () => {
