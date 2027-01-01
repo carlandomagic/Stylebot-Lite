@@ -18,7 +18,7 @@ test('code editor persists CSS', async ({ context, openPopup }) => {
   const editorRoot = await openEditor(page, openPopup);
   await switchEditorMode(editorRoot, 'code');
   const editor = page
-    .frameLocator('#stylebot iframe')
+    .frameLocator('#stylebot-selector-css iframe')
     .locator('.stylebot-plain-text-editor');
 
   await editor.fill('h1 { color: rgb(255, 0, 128); }');
@@ -36,7 +36,7 @@ test('editor theme updates live', async ({ context, openPopup }) => {
   const editorRoot = await openEditor(page, openPopup);
   await switchEditorMode(editorRoot, 'code');
   const editor = page
-    .frameLocator('#stylebot iframe')
+    .frameLocator('#stylebot-selector-css iframe')
     .locator('.stylebot-plain-text-editor');
 
   await expect(editor).toBeVisible();
@@ -56,7 +56,7 @@ test('Tab inserts code indentation', async ({ context, openPopup }) => {
   const editorRoot = await openEditor(page, openPopup);
   await switchEditorMode(editorRoot, 'code');
   const editor = page
-    .frameLocator('#stylebot iframe')
+    .frameLocator('#stylebot-selector-css iframe')
     .locator('.stylebot-plain-text-editor');
 
   await editor.click();
