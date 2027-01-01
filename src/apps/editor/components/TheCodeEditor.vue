@@ -171,7 +171,6 @@ export default Vue.extend({
         case 'stylebotCodeEditorCssUpdated':
           this.handleIframeCssUpdate(message.data.css);
           break;
-
       }
     },
 
