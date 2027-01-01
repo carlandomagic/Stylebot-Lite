@@ -3,10 +3,9 @@ import { openEditor } from './helpers';
 
 const PAGE_HTML = '<!doctype html><html><body><h1>Test page</h1></body></html>';
 
-test('letter keys no longer change the dock or editor mode', async ({
-  context,
-  openPopup,
-}) => {
+test(
+  'letter keys no longer change the dock or editor mode',
+  async ({ context, openPopup }) => {
   await context.route('http://localhost/**', route =>
     route.fulfill({ contentType: 'text/html', body: PAGE_HTML })
   );
