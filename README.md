@@ -14,6 +14,12 @@ Stylebot Lite is a lightweight CSS editor for mobile Chromium-based browsers. It
 
 Stylebot Lite stores styles and settings locally. It does not require an account or cloud service.
 
+## Privacy
+
+Stylebot Lite contains no analytics, telemetry, advertising, or usage-tracking code. It does not send your browsing activity, saved styles, or settings to a tracking service. Your styles and settings remain in the browser's local extension storage.
+
+Network requests are limited to features that need external resources, such as importing CSS or loading Google Fonts, and the browser's normal extension update checks. These requests are not used for analytics or tracking.
+
 ## Screenshots
 
 ### Extension access drawer
