@@ -39,3 +39,9 @@ An editable font-family field with quick suggestions for common CSS font familie
 Clearer typography and mobile tweaked layout make the editor's controls and options easier to read and use.
 
 <a href="Screenshot_20261231-141935_Edge%20Canary.png"><img src="Screenshot_20261231-141935_Edge%20Canary.png" alt="Improved option readability" width="160"></a>
+
+### Simplified Code Editor
+
+Replaced the Monaco code editor with a lightweight text editor, making code snippets easier to select and copy, and simplifying the process of pasting code into the editor.
+
+<a href="Screenshot_20261231-231513_Edge%20Canary.png"><img src="Screenshot_20261231-231513_Edge%20Canary.png" alt="Simplified Code Editor" width="160"></a>
