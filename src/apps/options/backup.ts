@@ -1,6 +1,6 @@
 import type { StyleMap } from '@stylebot/types';
-import { createBackup, getBackupFilename } from '@stylebot/saved-styles';
-import { getCurrentTimestamp, isIPhone } from '@stylebot/utils';
+import { getBackupFilename } from '@stylebot/saved-styles';
+import { isIPhone } from '@stylebot/utils';
 
 /**
  * Asks for a backup file and resolves with its text, or with null when the
@@ -53,8 +53,7 @@ const shareBackup = (blob: Blob): void => {
  * Downloads the styles as a dated backup file.
  */
 export const downloadBackup = (styles: StyleMap): void => {
-  const backup = createBackup(styles, getCurrentTimestamp());
-  const blob = new Blob([JSON.stringify(backup, null, 2)], {
+  const blob = new Blob([JSON.stringify(styles, null, 2)], {
     type: 'application/json',
   });
 

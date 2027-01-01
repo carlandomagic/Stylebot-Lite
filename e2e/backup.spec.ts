@@ -30,7 +30,7 @@ test.describe('Backup', () => {
     "Playwright can't open the options page as a page on this engine"
   );
 
-  test('exports a dated, pretty-printed backup of every style', async ({
+  test('exports clean, pretty-printed JSON containing only the styles', async ({
     context,
     extension,
   }) => {
@@ -47,11 +47,10 @@ test.describe('Backup', () => {
       /^stylebot-backup-\d{4}-\d{2}-\d{2}\.json$/
     );
     expect(text).toBe(JSON.stringify(backup, null, 2));
-    expect(backup).toMatchObject({
-      format: 'stylebot-backup',
-      version: 1,
-      styles: { 'example.com': style('a {}') },
-    });
+    expect(backup).toEqual({ 'example.com': style('a {}') });
+    expect(backup).not.toHaveProperty('format');
+    expect(backup).not.toHaveProperty('version');
+    expect(backup).not.toHaveProperty('exportedAt');
   });
 
   test('merging a backup keeps styles it lacks and stores the rest', async ({
