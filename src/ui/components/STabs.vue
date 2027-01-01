@@ -8,7 +8,6 @@
       :text="tab.title"
     >
       <button
-        ref="tabButtons"
         type="button"
         class="tab"
         :class="{ active: tab.value === value }"

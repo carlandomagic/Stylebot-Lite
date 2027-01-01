@@ -113,10 +113,6 @@ import type {
   StylebotDockLocation,
 } from '@stylebot/types';
 
-
-
-
-
 type DockOption = {
   value: StylebotDockLocation;
   icon: string;
@@ -257,18 +253,6 @@ export default Vue.extend({
 
 .more-menu .more-menu-divider {
   margin: 4px 8px;
-}
-
-.more-menu .menu-item:disabled .chip {
-  opacity: 0.5;
-}
-
-.menu-item-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
 }
 
 .more-menu .menu-item {

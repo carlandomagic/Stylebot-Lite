@@ -67,9 +67,6 @@ const trackTabKey = (): void => {
 export default Vue.extend({
   name: 'STooltip',
 
-  components: {
-  },
-
   props: {
     text: {
       type: String,
@@ -339,5 +336,4 @@ export default Vue.extend({
 .tooltip-text {
   overflow-wrap: anywhere;
 }
-
 </style>
