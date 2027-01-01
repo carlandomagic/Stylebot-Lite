@@ -2,8 +2,6 @@ import {
   COALESCE_WINDOW_MS,
   UNDO_LIMIT,
   emptyUndoStack,
-  undoKeyFor,
-  undoShortcuts,
   recordChange,
   redoChange,
   undoChange,
@@ -147,50 +145,4 @@ describe('undo stack', () => {
     });
   });
 
-  describe('undoShortcuts', () => {
-    it('spells the combos for the platform', () => {
-      expect(undoShortcuts(true)).toEqual({
-        undo: 'command+z',
-        redo: 'shift+command+z',
-      });
-      expect(undoShortcuts(false)).toEqual({
-        undo: 'ctrl+z',
-        redo: 'ctrl+shift+z',
-      });
-    });
-  });
-
-  describe('undoKeyFor', () => {
-    it('reads Cmd+Z and Cmd+Shift+Z on macOS', () => {
-      expect(undoKeyFor(key({ key: 'z', metaKey: true }), true)).toBe('undo');
-      expect(
-        undoKeyFor(key({ key: 'Z', metaKey: true, shiftKey: true }), true)
-      ).toBe('redo');
-    });
-
-    it('reads Ctrl+Z, Ctrl+Shift+Z and Ctrl+Y elsewhere', () => {
-      expect(undoKeyFor(key({ key: 'z', ctrlKey: true }), false)).toBe('undo');
-      expect(
-        undoKeyFor(key({ key: 'Z', ctrlKey: true, shiftKey: true }), false)
-      ).toBe('redo');
-      expect(undoKeyFor(key({ key: 'y', ctrlKey: true }), false)).toBe('redo');
-    });
-
-    it('ignores the other platform’s modifier and Ctrl+Y on macOS', () => {
-      expect(undoKeyFor(key({ key: 'z', ctrlKey: true }), true)).toBeNull();
-      expect(undoKeyFor(key({ key: 'z', metaKey: true }), false)).toBeNull();
-      expect(undoKeyFor(key({ key: 'y', metaKey: true }), true)).toBeNull();
-    });
-
-    it('ignores combos with extra modifiers or other keys', () => {
-      expect(
-        undoKeyFor(key({ key: 'z', metaKey: true, altKey: true }), true)
-      ).toBeNull();
-      expect(
-        undoKeyFor(key({ key: 'z', metaKey: true, ctrlKey: true }), true)
-      ).toBeNull();
-      expect(undoKeyFor(key({ key: 'x', metaKey: true }), true)).toBeNull();
-      expect(undoKeyFor(key({ key: 'z' }), true)).toBeNull();
-    });
-  });
 });

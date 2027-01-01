@@ -2,7 +2,6 @@ export * from './shared';
 export * from './options';
 export * from './css';
 export * from './page-reading';
-export * from './commands';
 export * from './styles';
 export * from './TabMessage';
 export * from './BackgroundPageMessage';

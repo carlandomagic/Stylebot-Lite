@@ -109,39 +109,3 @@ export const redoChange = (
   };
 };
 
-/**
- * The fixed undo/redo combos, spelled for the platform the way the rest of
- * the shortcut UI is. Ctrl+Y also redoes off macOS; the label shows the
- * combo that works everywhere.
- */
-export const undoShortcuts = (mac: boolean): { undo: string; redo: string } =>
-  mac
-    ? { undo: 'command+z', redo: 'shift+command+z' }
-    : { undo: 'ctrl+z', redo: 'ctrl+shift+z' };
-
-export type UndoKey = 'undo' | 'redo' | null;
-
-/**
- * Which undo move a keydown asks for: ⌘Z / ⌘⇧Z on macOS, Ctrl+Z /
- * Ctrl+Shift+Z / Ctrl+Y elsewhere. Any other modifier mix is not ours.
- */
-export const undoKeyFor = (event: KeyboardEvent, mac: boolean): UndoKey => {
-  const modifier = mac ? event.metaKey : event.ctrlKey;
-  const other = mac ? event.ctrlKey : event.metaKey;
-
-  if (!modifier || other || event.altKey) {
-    return null;
-  }
-
-  const key = event.key.toLowerCase();
-
-  if (key === 'z') {
-    return event.shiftKey ? 'redo' : 'undo';
-  }
-
-  if (key === 'y' && !mac && !event.shiftKey) {
-    return 'redo';
-  }
-
-  return null;
-};

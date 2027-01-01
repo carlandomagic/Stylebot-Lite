@@ -5,10 +5,9 @@ import Vuex from 'vuex';
 import type {
   CssDeclaration,
   StylebotOptions,
-  StylebotEditorCommands,
 } from '@stylebot/types';
 
-import { defaultOptions, defaultEditorCommands } from '@stylebot/settings';
+import { defaultOptions } from '@stylebot/settings';
 
 import { DEFAULT_PROFILE_ID } from '@stylebot/saved-styles';
 import type { SelectorAlternatives } from '@stylebot/css';
@@ -65,7 +64,6 @@ export type State = {
   colorPickerVisible: boolean;
 
   options: StylebotOptions;
-  editorCommands: StylebotEditorCommands;
 };
 
 export const createStore = (): Store<State> => {
@@ -98,7 +96,6 @@ export const createStore = (): Store<State> => {
       colorPickerVisible: false,
 
       options: defaultOptions,
-      editorCommands: defaultEditorCommands,
     },
 
     getters,
