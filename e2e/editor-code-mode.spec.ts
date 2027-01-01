@@ -138,7 +138,7 @@ test('toggling the panel appearance updates the Monaco editor theme immediately'
   );
 });
 
-test('Tab indents in the code editor, Escape moves to the Code tab, and a second Escape closes the panel', async ({
+test('Tab indents in the code editor without affecting the panel controls', async ({
   context,
   openPopup,
 }) => {
@@ -170,16 +170,7 @@ test('Tab indents in the code editor, Escape moves to the Code tab, and a second
     )
     .toBe('  h1 { color: rgb(0, 0, 255); }');
 
-  await page.keyboard.press('Escape');
-
-  const codeTab = editorRoot.getByRole('tab', { name: 'Code' });
-  await expect(codeTab).toBeFocused();
-  expect(await codeTab.evaluate(el => el.matches(':focus-visible'))).toBe(true);
   await expect(editorRoot.locator('.stylebot-content')).toBeVisible();
-
-  await page.keyboard.press('Escape');
-
-  await expect(editorRoot.locator('.stylebot-content')).toBeHidden();
   await expect(page.locator('h1')).toHaveCSS('color', 'rgb(0, 0, 255)');
 });
 

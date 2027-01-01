@@ -221,38 +221,6 @@ describe('MonacoEditorIframe', () => {
     });
   });
 
-  describe('save shortcut', () => {
-    const pressSave = () => {
-      const event = new KeyboardEvent('keydown', {
-        key: 's',
-        ctrlKey: true,
-        cancelable: true,
-      });
-      jest.spyOn(navigator, 'platform', 'get').mockReturnValue('Win32');
-      window.dispatchEvent(event);
-      return event;
-    };
-
-    const saves = () =>
-      posted.filter(message => message.type === 'stylebotSavePressed');
-
-    it("leaves the in-page editor's Ctrl+S to the browser", () => {
-      const event = pressSave();
-
-      expect(saves()).toEqual([]);
-      expect(event.defaultPrevented).toBe(false);
-    });
-
-    it('asks the options page to save instead of the browser saving the page', async () => {
-      new MonacoEditorIframe('options');
-      // Setup finishes once the code theme has loaded.
-      await new Promise(resolve => setTimeout(resolve));
-      const event = pressSave();
-
-      expect(saves()).toEqual([{ type: 'stylebotSavePressed' }]);
-      expect(event.defaultPrevented).toBe(true);
-    });
-  });
 
   describe('code theme', () => {
     const settle = () => new Promise(resolve => setTimeout(resolve, 10));

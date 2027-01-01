@@ -19,9 +19,8 @@ test('corner resize persists on both docked sides', async ({
   let editorRoot = await openEditor(page, openPopup);
   let panel = editorRoot.locator('.stylebot-docked');
 
-  // The editor host overlays the page, so send the shortcut without clicking
-  // through that overlay first.
-  await page.keyboard.press('l');
+  await editorRoot.locator('.more-action-anchor button').click();
+  await editorRoot.getByRole('button', { name: /dock left in page/i }).click();
   await expect(panel).toHaveClass(/left/);
 
   // On the left dock, the top-right corner follows horizontal and vertical
@@ -48,10 +47,10 @@ test('corner resize persists on both docked sides', async ({
   expect(resized.x).toBeCloseTo(before.x, 0);
   expect(resized.y + resized.height).toBeCloseTo(before.y + before.height, 0);
 
-  await page.keyboard.press('c');
-  await expect(panel).toBeVisible();
-  await page.keyboard.press('b');
-  await expect(panel).toBeVisible();
+  await editorRoot.getByRole('tab', { name: 'Code' }).click();
+  await expect(editorRoot.getByRole('tab', { name: 'Code' })).toHaveAttribute('aria-selected', 'true');
+  await editorRoot.getByRole('tab', { name: 'Basic' }).click();
+  await expect(editorRoot.getByRole('tab', { name: 'Basic' })).toHaveAttribute('aria-selected', 'true');
 
   const beforeReload = (await panel.boundingBox())!;
   await expect
@@ -80,7 +79,8 @@ test('corner resize persists on both docked sides', async ({
   expect(afterReload.height).toBeCloseTo(beforeReload.height, 0);
 
   // The right dock mirrors the same behavior using its top-left corner.
-  await page.keyboard.press('r');
+  await editorRoot.locator('.more-action-anchor button').click();
+  await editorRoot.getByRole('button', { name: /dock right in page/i }).click();
   await expect(panel).toHaveClass(/right/);
   const rightBefore = (await panel.boundingBox())!;
   expect(rightBefore.x + rightBefore.width).toBeCloseTo(

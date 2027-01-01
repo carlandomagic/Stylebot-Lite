@@ -48,7 +48,6 @@
         :css="css"
         :autofocus="!!existingStyle"
         @update="css = $event"
-        @save="onSaveShortcut"
       />
     </div>
 
@@ -125,7 +124,6 @@ import { countRules } from '@stylebot/css';
 import { DEFAULT_PROFILE_ID, expandProfiles } from '@stylebot/saved-styles';
 import type { ExpandedProfiles } from '@stylebot/saved-styles';
 import { ChevronLeftIcon } from '@stylebot/icons';
-import { isSaveShortcut } from '@stylebot/utils';
 
 import SiteIcon from '../site/SiteIcon.vue';
 import StyleRowMenu from './StyleRowMenu.vue';
@@ -277,44 +275,18 @@ export default Vue.extend({
   },
 
   created(): void {
-    window.addEventListener('keydown', this.onKeydown);
-
     if (this.justSaved) {
       this.showSavedStatus();
     }
   },
 
   beforeDestroy(): void {
-    window.removeEventListener('keydown', this.onKeydown);
-
     if (this.savedTimer) {
       clearTimeout(this.savedTimer);
     }
   },
 
   methods: {
-    onKeydown(event: KeyboardEvent): void {
-      if (isSaveShortcut(event)) {
-        event.preventDefault();
-        this.onSaveShortcut();
-      }
-    },
-
-    /**
-     * Saves as the Save button would, unless it's disabled or a dialog is
-     * open on top of the editor.
-     */
-    onSaveShortcut(): void {
-      const dialogOpen =
-        this.showDeleteConfirm ||
-        this.showLeaveConfirm ||
-        this.showReplaceConfirm;
-
-      if (this.isDirty && this.valid && !dialogOpen) {
-        this.save();
-      }
-    },
-
     showSavedStatus(): void {
       if (this.savedTimer) {
         clearTimeout(this.savedTimer);
