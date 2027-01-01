@@ -19,8 +19,7 @@ export type IframeCodeThemePickedMessage = {
 export type IframeMessage =
   | IframeCodeThemePickedMessage
   | IframeCssUpdatedMessage
-  | IframeLoadedMessage
-;
+  | IframeLoadedMessage;
 
 export type ParentUpdateCssMessage = {
   type: 'stylebotCssUpdate';

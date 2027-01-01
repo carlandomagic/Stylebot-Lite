@@ -51,7 +51,6 @@ export default Vue.extend({
     colorPickerVisible(): boolean {
       return this.$store.state.colorPickerVisible;
     },
-
   },
 
   watch: {
@@ -64,7 +63,6 @@ export default Vue.extend({
       },
     },
   },
-
 });
 </script>
 
