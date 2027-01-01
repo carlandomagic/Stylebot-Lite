@@ -65,7 +65,6 @@ export default Vue.extend({
         (this.$refs.inspector as unknown as InspectorRef).focus();
       }
     },
-
   },
 });
 </script>

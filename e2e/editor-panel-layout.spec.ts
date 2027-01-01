@@ -46,9 +46,7 @@ test('corner resize persists on both docked sides', async ({
   let panel = editorRoot.locator('.stylebot-docked');
 
   await editorRoot.locator('.more-action-anchor button').click();
-  await editorRoot
-    .getByRole('button', { name: /dock left in page/i })
-    .click();
+  await editorRoot.getByRole('button', { name: /dock left in page/i }).click();
   await expect(panel).toHaveClass(/left/);
 
   // On the left dock, the top-right corner follows horizontal and vertical
@@ -112,9 +110,7 @@ test('corner resize persists on both docked sides', async ({
 
   // The right dock mirrors the same behavior using its top-left corner.
   await editorRoot.locator('.more-action-anchor button').click();
-  await editorRoot
-    .getByRole('button', { name: /dock right in page/i })
-    .click();
+  await editorRoot.getByRole('button', { name: /dock right in page/i }).click();
   await expect(panel).toHaveClass(/right/);
   const rightBefore = (await panel.boundingBox())!;
   expect(rightBefore.x + rightBefore.width).toBeCloseTo(
