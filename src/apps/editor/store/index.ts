@@ -2,10 +2,7 @@ import Vue from 'vue';
 import type { Store } from 'vuex';
 import Vuex from 'vuex';
 
-import type {
-  CssDeclaration,
-  StylebotOptions,
-} from '@stylebot/types';
+import type { CssDeclaration, StylebotOptions } from '@stylebot/types';
 
 import { defaultOptions } from '@stylebot/settings';
 

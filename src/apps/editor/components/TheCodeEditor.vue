@@ -176,7 +176,6 @@ export default Vue.extend({
         case 'stylebotCodeThemePicked':
           this.$store.dispatch('setCodeTheme', message.data.codeTheme);
           break;
-
       }
     },
 

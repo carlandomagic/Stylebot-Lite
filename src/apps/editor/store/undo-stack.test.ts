@@ -141,5 +141,4 @@ describe('undo stack', () => {
       expect(next.past.map(entry => entry.css)).toEqual(['a', 'b']);
     });
   });
-
 });
