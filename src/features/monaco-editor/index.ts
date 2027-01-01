@@ -1,7 +1,5 @@
 import type { StylebotCodeTheme } from '@stylebot/types';
 
-export { default as MonacoEditor } from './MonacoEditor.vue';
-
 export type IframeCssUpdatedMessage = {
   type: 'stylebotMonacoIframeCssUpdated';
   css: string;

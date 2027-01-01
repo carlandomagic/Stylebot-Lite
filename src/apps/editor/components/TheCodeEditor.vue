@@ -31,11 +31,9 @@ export default Vue.extend({
 
   data(): {
     iframeCss: string | null;
-    iframeLoaded: boolean;
     applyTypedCss: Debounced<[string]>;
   } {
     return {
-      iframeLoaded: false,
       // What the iframe last showed, whether it reported it or we sent it.
       iframeCss: null,
       // Typing applies once it pauses, so the page doesn't flash through
@@ -88,10 +86,11 @@ export default Vue.extend({
     },
 
     css(value: string): void {
-      // Edits typed into Monaco reach the store through handleIframeCssUpdate
-      // and already match the iframe. Anything else changed the css from
-      // outside — a delete from basic mode, or a sync pull replacing the
-      // style — and has to be pushed down or the editor keeps stale text.
+      // Edits made in the code editor reach the store through
+      // handleIframeCssUpdate and already match the iframe. Anything else
+      // changed the css from outside — a delete from basic mode, or a sync
+      // pull replacing the style — has to be pushed down or the editor keeps
+      // stale text.
       if (value === this.iframeCss) {
         return;
       }
@@ -180,7 +179,6 @@ export default Vue.extend({
     },
 
     handleIframeLoaded(): void {
-      this.iframeLoaded = true;
       this.handleActiveSelectorChange(this.activeSelector);
     },
 
