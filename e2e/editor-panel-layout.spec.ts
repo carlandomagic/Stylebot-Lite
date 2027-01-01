@@ -1,32 +1,24 @@
-import { test, expect } from './fixtures';
-import { openEditor } from './helpers';
-
-const PAGE_HTML = '<!doctype html><html><body><h1>Test page</h1></body></html>';
-
 test('keys do not change editor state', async ({ context, openPopup }) => {
-context,
-openPopup,
-}) => {
-await context.route('http://localhost/**', route =>
-  route.fulfill({ contentType: 'text/html', body: PAGE_HTML })
-);
+  await context.route('http://localhost/**', route =>
+    route.fulfill({ contentType: 'text/html', body: PAGE_HTML })
+  );
 
-const page = await context.newPage();
-await page.goto('http://localhost/');
+  const page = await context.newPage();
+  await page.goto('http://localhost/');
 
-const editorRoot = await openEditor(page, openPopup);
-const panel = editorRoot.locator('.stylebot-docked');
+  const editorRoot = await openEditor(page, openPopup);
+  const panel = editorRoot.locator('.stylebot-docked');
 
-await page.keyboard.press('l');
-await expect(panel).toHaveClass(/right/);
+  await page.keyboard.press('l');
+  await expect(panel).toHaveClass(/right/);
 
-await page.keyboard.press('c');
-await expect(
-  editorRoot.getByRole('tab', { name: 'Basic' })
-).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('c');
+  await expect(
+    editorRoot.getByRole('tab', { name: 'Basic' })
+  ).toHaveAttribute('aria-selected', 'true');
 
-await page.keyboard.press('Escape');
-await expect(editorRoot.locator('.stylebot-content')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(editorRoot.locator('.stylebot-content')).toBeVisible();
 });
 
 test('corner resize persists on both docked sides', async ({
