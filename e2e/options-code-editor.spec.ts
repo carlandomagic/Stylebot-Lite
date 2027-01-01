@@ -14,23 +14,13 @@ test('Tab indents in the options code editor and Escape hands Tab back to the pa
     `chrome-extension://${extension.id}/options.html#/styles/edit`
   );
 
-  const monaco = page.frameLocator('.stylebot-code-editor-iframe iframe');
-  const editor = monaco.locator('.monaco-editor');
+  const frame = page.frameLocator('.stylebot-code-editor-iframe iframe');
+  const editor = frame.locator('.stylebot-plain-text-editor');
+
   await editor.click();
   await page.keyboard.press('Tab');
   await page.keyboard.type('h1 { color: blue; }');
-
-  await expect
-    .poll(() =>
-      editor.evaluate(() => {
-        const { monaco } = window as Window & {
-          monaco: { editor: { getModels(): Array<{ getValue(): string }> } };
-        };
-
-        return monaco.editor.getModels()[0].getValue();
-      })
-    )
-    .toBe('  h1 { color: blue; }');
+  await expect(editor).toHaveValue('  h1 { color: blue; }');
 
   await page.keyboard.press('Escape');
 
@@ -39,6 +29,5 @@ test('Tab indents in the options code editor and Escape hands Tab back to the pa
   expect(await exit.evaluate(el => el.matches(':focus-visible'))).toBe(true);
 
   await page.keyboard.press('Tab');
-
   await expect(page.getByRole('button', { name: 'Discard' })).toBeFocused();
 });

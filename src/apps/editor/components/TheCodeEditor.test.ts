@@ -25,7 +25,7 @@ const buildMockStore = (css = '') => {
 const type = (css: string) =>
   window.dispatchEvent(
     new MessageEvent('message', {
-      data: { type: 'stylebotMonacoIframeCssUpdated', css },
+      data: { type: 'stylebotCodeEditorCssUpdated', css },
     })
   );
 

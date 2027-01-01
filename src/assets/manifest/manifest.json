@@ -47,7 +47,7 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "monaco-editor/*",
+        "code-editor/iframe/*",
         "editor/app.js",
         "editor/app.css",
         "fonts/*",

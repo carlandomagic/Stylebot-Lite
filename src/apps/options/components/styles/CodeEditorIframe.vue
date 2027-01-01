@@ -10,9 +10,9 @@ import Vue from 'vue';
 import type {
   IframeMessage,
   ParentThemeUpdateMessage,
-} from '@stylebot/monaco-editor';
+} from '@stylebot/code-editor';
 import { resolveAppearance, getSystemPreference } from '@stylebot/utils';
-import type { StylebotAppearance, StylebotCodeTheme } from '@stylebot/types';
+import type { StylebotAppearance } from '@stylebot/types';
 
 export default Vue.extend({
   name: 'CodeEditorIframe',
@@ -23,17 +23,12 @@ export default Vue.extend({
     systemPreference: 'light' | 'dark';
     mql: MediaQueryList | null;
   } {
-    // The iframe is a separate document, so the initial theme has to be
-    // passed in via the URL to avoid a flash before Monaco loads. Later
-    // changes are pushed live — see the resolvedTheme watcher below.
     const appearance = this.$store.state.options?.appearance ?? 'system';
     const theme = resolveAppearance(appearance, getSystemPreference());
-    const codeTheme = this.$store.state.options?.codeTheme ?? 'stylebot';
 
     return {
-      // Separate entry from the in-page editor's iframe (index.html) — see MonacoEditorIframe.ts.
       src: chrome.runtime.getURL(
-        `monaco-editor/iframe/options-index.html?theme=${theme}&codeTheme=${codeTheme}`
+        `code-editor/iframe/index.html?theme=${theme}`
       ),
       ready: false,
       systemPreference: getSystemPreference(),
@@ -49,19 +44,11 @@ export default Vue.extend({
     resolvedTheme(): 'light' | 'dark' {
       return resolveAppearance(this.appearance, this.systemPreference);
     },
-
-    codeTheme(): StylebotCodeTheme {
-      return this.$store.state.options?.codeTheme ?? 'stylebot';
-    },
   },
 
   watch: {
     resolvedTheme(theme: 'light' | 'dark') {
       this.postTheme(theme);
-    },
-
-    codeTheme() {
-      this.postTheme(this.resolvedTheme);
     },
   },
 
@@ -84,14 +71,11 @@ export default Vue.extend({
       this.systemPreference = event.matches ? 'dark' : 'light';
     },
 
-    // Monaco loads asynchronously — fade the iframe in once it's ready.
     handleMessage(message: { data: IframeMessage }): void {
-      if (message.data.type === 'stylebotMonacoIframeLoaded') {
+      if (message.data.type === 'stylebotCodeEditorLoaded') {
         this.ready = true;
-        // Covers a theme change that happened while the iframe was still loading.
         this.postTheme(this.resolvedTheme);
       } else if (message.data.type === 'stylebotEscapePressed') {
-        // Tab indents inside Monaco, so Escape steps just past it instead.
         (this.$refs.exit as HTMLElement).focus();
       }
     },
@@ -100,8 +84,8 @@ export default Vue.extend({
       const message: ParentThemeUpdateMessage = {
         type: 'stylebotThemeUpdate',
         theme,
-        codeTheme: this.codeTheme,
       };
+
       (this.$refs.iframe as HTMLIFrameElement).contentWindow?.postMessage(
         message,
         '*'

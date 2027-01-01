@@ -25,7 +25,6 @@ import type {
   StylebotLayout,
   StylebotDockLocation,
   StylebotAppearance,
-  StylebotCodeTheme,
 } from '@stylebot/types';
 
 import {
@@ -208,14 +207,6 @@ export default {
   ): void {
     setOption('appearance', appearance);
     commit('setOptions', { ...state.options, appearance });
-  },
-
-  setCodeTheme(
-    { state, commit }: { state: State; commit: Commit },
-    codeTheme: StylebotCodeTheme
-  ): void {
-    setOption('codeTheme', codeTheme);
-    commit('setOptions', { ...state.options, codeTheme });
   },
 
   setBasicModeCollapsedSections(

@@ -10,7 +10,7 @@
       >
         <the-basic-editor v-if="mode === 'basic'" />
 
-        <!-- Stays mounted (just hidden) once opened — Monaco is too expensive to reload on every mode switch. -->
+        <!-- Keep the code editor mounted after first use to preserve its state across mode switches. -->
         <the-code-editor v-if="codeEditorMounted" v-show="mode === 'code'" />
       </div>
     </div>
