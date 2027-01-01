@@ -27,7 +27,7 @@ test('letter keys no longer change the dock or editor mode', async ({
 
   await page.keyboard.press('Escape');
   await expect(editorRoot.locator('.stylebot-content')).toBeVisible();
-});;
+});
 
 test('corner resize persists on both docked sides', async ({
   context,
