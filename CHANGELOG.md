@@ -1,3 +1,9 @@
+## Version 2.0.11 (January 2027)
+
+- Replace Monaco, RequireJS and Shiki with the lightweight native CSS text editor in both the docked editor and Options page.
+- Remove obsolete editor infrastructure, themes and dependencies while preserving mobile text editing, selection, clipboard, indentation, CSS synchronization and focus behavior.
+- Export style backups as clean, indented JSON without the Stylebot metadata wrapper, while retaining compatibility with existing wrapped backups.
+
 ## Version 2.0.10 (January 2027)
 
 - Replace the extension's browser-menu and toolbar icons with the new pixel-art black orb and glowing blue visor.
