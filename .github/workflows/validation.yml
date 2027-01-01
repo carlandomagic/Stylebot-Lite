@@ -28,6 +28,9 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
+      - name: Print formatted editor panel test
+        run: yarn prettier e2e/editor-panel-layout.spec.ts
+
       - name: Check formatting
         run: yarn format:check
 
