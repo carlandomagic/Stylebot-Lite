@@ -565,6 +565,14 @@ class MonacEditorIframe {
   }
 
   attachWindowListeners(): void {
+    // In the standalone options editor, Escape moves focus past the iframe so
+    // Tab can return to the page. This is focus navigation, not a panel command.
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        this.postMessage({ type: 'stylebotEscapePressed' });
+      }
+    });
+
     window.addEventListener('resize', () => {
       this.editor.layout();
       this.editor.updateOptions(this.getEditorOptions());

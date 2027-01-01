@@ -11,6 +11,10 @@ export type IframeLoadedMessage = {
   type: 'stylebotMonacoIframeLoaded';
 };
 
+export type IframeEscapeMessage = {
+  type: 'stylebotEscapePressed';
+};
+
 export type IframeCodeThemePickedMessage = {
   type: 'stylebotCodeThemePicked';
   codeTheme: StylebotCodeTheme;
@@ -19,7 +23,8 @@ export type IframeCodeThemePickedMessage = {
 export type IframeMessage =
   | IframeCodeThemePickedMessage
   | IframeCssUpdatedMessage
-  | IframeLoadedMessage;
+  | IframeLoadedMessage
+  | IframeEscapeMessage;
 
 export type ParentUpdateCssMessage = {
   type: 'stylebotCssUpdate';
