@@ -21,7 +21,7 @@ export {
   formatDayTime,
   formatExact,
 } from './time-formatter';
-export { KEYBOARD_FOCUS, isFieldTarget, consumeFieldEscape } from './focus';
+export { isFieldTarget, consumeFieldEscape } from './focus';
 
 export { getCurrentTimestamp } from './timestamp';
 
