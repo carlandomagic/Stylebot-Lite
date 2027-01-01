@@ -1,10 +1,5 @@
 import { test, expect } from './fixtures';
-import {
-  PAGE_URL,
-  openEditor,
-  servePage,
-  switchEditorMode,
-} from './helpers';
+import { PAGE_URL, openEditor, servePage, switchEditorMode } from './helpers';
 
 const PAGE_HTML = `
   <!doctype html>

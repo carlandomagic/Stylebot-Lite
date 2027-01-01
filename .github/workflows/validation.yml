@@ -28,9 +28,6 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Show formatted editor test
-        run: yarn prettier e2e/editor-code-mode.spec.ts
-
       - name: Check formatting
         run: yarn format:check
 
