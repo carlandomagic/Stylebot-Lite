@@ -1,3 +1,7 @@
+## Version 2.0.9 (January 2027)
+
+- Remove keyboard shortcuts and their related menu, commands, help content and code paths, keeping the mobile editor focused on touch interaction.
+
 ## Version 2.0.8 (December 2026)
 
 - Toggle the font-family suggestions menu by tapping the empty field again.
