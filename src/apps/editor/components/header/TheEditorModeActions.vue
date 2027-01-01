@@ -1,6 +1,6 @@
 <template>
   <div class="mode-actions">
-    <s-tabs ref="tabs" :value="mode" :tabs="tabs" @change="setMode" />
+    <s-tabs :value="mode" :tabs="tabs" @change="setMode" />
   </div>
 </template>
 

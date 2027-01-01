@@ -112,6 +112,7 @@ import type {
   StylebotLayout,
   StylebotDockLocation,
 } from '@stylebot/types';
+import { openOptionsPage, openFeedbackPage } from '@stylebot/utils';
 
 type DockOption = {
   value: StylebotDockLocation;

@@ -3,6 +3,32 @@ import { openEditor } from './helpers';
 
 const PAGE_HTML = '<!doctype html><html><body><h1>Test page</h1></body></html>';
 
+test('keyboard shortcut keys no longer control the docked editor', async ({
+  context,
+  openPopup,
+}) => {
+  await context.route('http://localhost/**', route =>
+    route.fulfill({ contentType: 'text/html', body: PAGE_HTML })
+  );
+
+  const page = await context.newPage();
+  await page.goto('http://localhost/');
+
+  const editorRoot = await openEditor(page, openPopup);
+  const panel = editorRoot.locator('.stylebot-docked');
+
+  await page.keyboard.press('l');
+  await expect(panel).toHaveClass(/right/);
+
+  await page.keyboard.press('c');
+  await expect(
+    editorRoot.getByRole('tab', { name: 'Basic' })
+  ).toHaveAttribute('aria-selected', 'true');
+
+  await page.keyboard.press('Escape');
+  await expect(editorRoot.locator('.stylebot-content')).toBeVisible();
+});
+
 test('corner resize persists on both docked sides', async ({
   context,
   extension,
@@ -48,9 +74,13 @@ test('corner resize persists on both docked sides', async ({
   expect(resized.y + resized.height).toBeCloseTo(before.y + before.height, 0);
 
   await editorRoot.getByRole('tab', { name: 'Code' }).click();
-  await expect(editorRoot.getByRole('tab', { name: 'Code' })).toHaveAttribute('aria-selected', 'true');
+  await expect(
+    editorRoot.getByRole('tab', { name: 'Code' })
+  ).toHaveAttribute('aria-selected', 'true');
   await editorRoot.getByRole('tab', { name: 'Basic' }).click();
-  await expect(editorRoot.getByRole('tab', { name: 'Basic' })).toHaveAttribute('aria-selected', 'true');
+  await expect(
+    editorRoot.getByRole('tab', { name: 'Basic' })
+  ).toHaveAttribute('aria-selected', 'true');
 
   const beforeReload = (await panel.boundingBox())!;
   await expect
