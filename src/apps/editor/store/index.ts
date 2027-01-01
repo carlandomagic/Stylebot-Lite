@@ -54,7 +54,6 @@ export type State = {
   contextMenuSelector: string;
   selectors: Array<CssSelectorMetadata>;
 
-  help: boolean;
   visible: boolean;
   inspecting: boolean;
   // The element under the inspector while picking, previewed in the panel.
@@ -88,7 +87,6 @@ export const createStore = (): Store<State> => {
       pageDeclarations: [],
       contextMenuSelector: '',
 
-      help: false,
       visible: false,
       inspecting: false,
       previewSelector: '',
