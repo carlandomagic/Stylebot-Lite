@@ -14,7 +14,13 @@ export default Vue.extend({
     },
   },
   data() {
-    return { logoIcon: chrome.runtime.getURL('img/icon128.png') };
+    const runtime = typeof chrome !== 'undefined' ? chrome.runtime : undefined;
+    const logoIcon =
+      runtime && typeof runtime.getURL === 'function'
+        ? runtime.getURL('img/icon128.png')
+        : '/img/icon128.png';
+
+    return { logoIcon };
   },
 });
 </script>
