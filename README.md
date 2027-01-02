@@ -33,29 +33,25 @@ Network requests are limited to features that need external resources, such as l
 <table>
   <tr>
     <td align="center" valign="top">
-      <a href="Screenshot_20261231-133926_Edge%20Canary.png"><img src="Screenshot_20261231-133926_Edge%20Canary.png" alt="Resizable docked editor" width="120"></a>
-      <br>
       <strong>Resizable docked editor</strong><br>
+      <a href="Screenshot_20261231-133926_Edge%20Canary.png"><img src="Screenshot_20261231-133926_Edge%20Canary.png" alt="Resizable docked editor" width="120"></a><br>
       Adjust the editor's size and dock it on either side of the screen.
     </td>
     <td align="center" valign="top">
-      <a href="Screenshot_20261231-134007_Edge%20Canary.png"><img src="Screenshot_20261231-134007_Edge%20Canary.png" alt="Font family suggestions" width="120"></a>
-      <br>
       <strong>Font family suggestions</strong><br>
+      <a href="Screenshot_20261231-134007_Edge%20Canary.png"><img src="Screenshot_20261231-134007_Edge%20Canary.png" alt="Font family suggestions" width="120"></a><br>
       Quickly choose a common CSS font family or enter your own.
     </td>
   </tr>
   <tr>
     <td align="center" valign="top">
-      <a href="Screenshot_20261231-141935_Edge%20Canary.png"><img src="Screenshot_20261231-141935_Edge%20Canary.png" alt="Readable editor controls" width="120"></a>
-      <br>
       <strong>Clear, readable controls</strong><br>
+      <a href="Screenshot_20261231-141935_Edge%20Canary.png"><img src="Screenshot_20261231-141935_Edge%20Canary.png" alt="Readable editor controls" width="120"></a><br>
       A cleaner mobile layout makes settings and editor controls easier to read.
     </td>
     <td align="center" valign="top">
-      <a href="Screenshot_20261231-231513_Edge%20Canary.png"><img src="Screenshot_20261231-231513_Edge%20Canary.png" alt="Simplified code editor" width="120"></a>
-      <br>
       <strong>Simplified code editor</strong><br>
+      <a href="Screenshot_20261231-231513_Edge%20Canary.png"><img src="Screenshot_20261231-231513_Edge%20Canary.png" alt="Simplified code editor" width="120"></a><br>
       A lightweight text editor makes CSS easier to select, copy, and paste.
     </td>
   </tr>
