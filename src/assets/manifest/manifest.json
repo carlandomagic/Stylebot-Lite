@@ -15,34 +15,51 @@
   },
   "content_scripts": [
     {
-      "js": ["editor/index.js"],
-      "matches": ["<all_urls>"],
-      "exclude_matches": ["*://*/*.xml"],
+      "js": [
+        "editor/index.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "exclude_matches": [
+        "*://*/*.xml"
+      ],
       "run_at": "document_start"
     },
     {
       "all_frames": true,
-      "js": ["inject-css/index.js"],
-      "matches": ["<all_urls>"],
-      "exclude_matches": ["*://*/*.xml"],
+      "js": [
+        "inject-css/index.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "exclude_matches": [
+        "*://*/*.xml"
+      ],
       "run_at": "document_start"
     }
   ],
   "action": {
     "default_icon": {
-      "16": "img/icon16.png",
-      "24": "img/icon24.png",
-      "32": "img/icon32.png"
+      "16": "img/icon128.png",
+      "24": "img/icon128.png",
+      "32": "img/icon128.png"
     },
     "default_title": "Stylebot",
     "default_popup": "popup/index.html"
   },
   "icons": {
-    "16": "img/icon16.png",
-    "48": "img/icon48.png",
+    "16": "img/icon128.png",
+    "48": "img/icon128.png",
     "128": "img/icon128.png"
   },
-  "permissions": ["tabs", "storage", "contextMenus", "unlimitedStorage"],
+  "permissions": [
+    "tabs",
+    "storage",
+    "contextMenus",
+    "unlimitedStorage"
+  ],
   "host_permissions": [],
   "web_accessible_resources": [
     {
@@ -53,7 +70,9 @@
         "fonts/*",
         "google-fonts/fonts.json"
       ],
-      "matches": ["<all_urls>"]
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ],
   "update_url": "https://github.com/carlandomagic/Stylebot-Lite/releases/latest/download/update.xml"

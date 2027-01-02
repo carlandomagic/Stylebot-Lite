@@ -1,4 +1,4 @@
-# Stylebot Lite <img src="assets/stylebot-lite-header.png" alt="" width="40" height="40" style="vertical-align: text-bottom;">
+# Stylebot Lite <img src="assets/stylebot-lite-header.png" alt="" width="40" height="40" align="middle">
 
 Stylebot Lite is a lightweight CSS editor for mobile Chromium-based browsers. It lets you customize how individual websites look, with changes saved locally in the browser.
 
