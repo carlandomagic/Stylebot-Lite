@@ -14,6 +14,14 @@ Stylebot Lite is a lightweight CSS editor for mobile Chromium-based browsers. It
 
 Stylebot Lite stores styles and settings locally. It does not require an account or cloud service.
 
+## Install with MDM on Edge for Android
+
+Use this extension ID and update URL in your MDM configuration to install Stylebot Lite in Microsoft Edge on Android:
+
+```text
+ikmjjpmippldilommodbogokgaaemaam;https://github.com/carlandomagic/Stylebot-Lite/releases/latest/download/update.xml
+```
+
 ## Privacy
 
 Stylebot Lite contains no analytics, telemetry, advertising, or usage-tracking code. It does not send your browsing activity, saved styles, or settings to a tracking service. Your styles and settings remain in the browser's local extension storage.
@@ -22,26 +30,33 @@ Network requests are limited to features that need external resources, such as l
 
 ## Screenshots
 
-### Slimmer, resizable docked editor
-
-A more compact docked editor with adjustable width and height.
-
-<a href="Screenshot_20261231-133926_Edge%20Canary.png"><img src="Screenshot_20261231-133926_Edge%20Canary.png" alt="Slimmer, resizable docked editor" width="160"></a>
-
-### Simplified font menu
-
-An editable font-family field with quick suggestions for common CSS font families.
-
-<a href="Screenshot_20261231-134007_Edge%20Canary.png"><img src="Screenshot_20261231-134007_Edge%20Canary.png" alt="Simplified font menu" width="160"></a>
-
-### Improved option readability
-
-Clearer typography and mobile tweaked layout make the editor's controls and options easier to read and use.
-
-<a href="Screenshot_20261231-141935_Edge%20Canary.png"><img src="Screenshot_20261231-141935_Edge%20Canary.png" alt="Improved option readability" width="160"></a>
-
-### Simplified Code Editor
-
-Replaced the Monaco code editor with a lightweight text editor, making code snippets easier to select and copy, and simplifying the process of pasting code into the editor.
-
-<a href="Screenshot_20261231-231513_Edge%20Canary.png"><img src="Screenshot_20261231-231513_Edge%20Canary.png" alt="Simplified Code Editor" width="160"></a>
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="Screenshot_20261231-133926_Edge%20Canary.png"><img src="Screenshot_20261231-133926_Edge%20Canary.png" alt="Resizable docked editor" width="120"></a>
+      <br>
+      <strong>Resizable docked editor</strong><br>
+      Adjust the editor's size and dock it on either side of the screen.
+    </td>
+    <td align="center" valign="top">
+      <a href="Screenshot_20261231-134007_Edge%20Canary.png"><img src="Screenshot_20261231-134007_Edge%20Canary.png" alt="Font family suggestions" width="120"></a>
+      <br>
+      <strong>Font family suggestions</strong><br>
+      Quickly choose a common CSS font family or enter your own.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="Screenshot_20261231-141935_Edge%20Canary.png"><img src="Screenshot_20261231-141935_Edge%20Canary.png" alt="Readable editor controls" width="120"></a>
+      <br>
+      <strong>Clear, readable controls</strong><br>
+      A cleaner mobile layout makes settings and editor controls easier to read.
+    </td>
+    <td align="center" valign="top">
+      <a href="Screenshot_20261231-231513_Edge%20Canary.png"><img src="Screenshot_20261231-231513_Edge%20Canary.png" alt="Simplified code editor" width="120"></a>
+      <br>
+      <strong>Simplified code editor</strong><br>
+      A lightweight text editor makes CSS easier to select, copy, and paste.
+    </td>
+  </tr>
+</table>
