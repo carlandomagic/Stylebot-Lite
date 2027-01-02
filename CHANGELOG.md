@@ -1,3 +1,8 @@
+## Version 2.0.12 (January 2027)
+
+- Replace the pixel-art extension icon with the high-resolution chrome orb and blue visor.
+- Align the README title icon with the bottom edge of the title text.
+
 ## Version 2.0.11 (January 2027)
 
 - Replace Monaco, RequireJS and Shiki with the lightweight native CSS text editor in both the docked editor and Options page.
