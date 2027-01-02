@@ -58,7 +58,6 @@ Network requests are limited to features that need external resources, such as l
 </table>
 
 <br>
-<br>
 
 <p align="center">
   <img src="src/assets/icon/icon128.png" alt="Stylebot Lite pixel-art orb" width="50%">
