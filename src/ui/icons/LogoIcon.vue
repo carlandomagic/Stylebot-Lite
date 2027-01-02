@@ -4,7 +4,6 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import logoIcon from '../../assets/icon/icon128.png';
 
 export default Vue.extend({
   name: 'LogoIcon',
@@ -15,7 +14,7 @@ export default Vue.extend({
     },
   },
   data() {
-    return { logoIcon };
+    return { logoIcon: chrome.runtime.getURL('img/icon128.png') };
   },
 });
 </script>
