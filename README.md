@@ -22,12 +22,6 @@ Network requests are limited to features that need external resources, such as l
 
 ## Screenshots
 
-### Extension access drawer
-
-The extension drawer scales correctly when the extension access drawer is opened.
-
-<a href="Screenshot_20261231-133822_Edge%20Canary.png"><img src="Screenshot_20261231-133822_Edge%20Canary.png" alt="Extension access drawer" width="160"></a>
-
 ### Slimmer, resizable docked editor
 
 A more compact docked editor with adjustable width and height.
